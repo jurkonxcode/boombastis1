@@ -127,7 +127,7 @@ function head(p) {
 <meta property="og:description" content="${esc(p.description)}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(p.title.replace(/ \| Boombastis$/, ""))}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(p.title.replace(/ \| Boombastis$/, ""))}"><meta name="twitter:description" content="${esc(p.description)}"><meta name="twitter:image" content="${og}">
 ${p.ld.map((j) => `<script type="application/ld+json">${j}</script>`).join("\n")}
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4061736664415123" crossorigin="anonymous"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8926061392028986" crossorigin="anonymous"></script>
 <script src="${asset("assets/theme-init.js")}"></script>
 <link rel="stylesheet" href="${asset("assets/site.css")}">
 <link rel="stylesheet" href="${asset("assets/redesign.css")}">
