@@ -121,7 +121,7 @@ function head(p) {
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#ff3b30">
+<meta name="theme-color" content="#0645ad">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Boombastis"><meta property="og:locale" content="${p.lang === "id" ? "id_ID" : "en_US"}">
 <meta property="og:title" content="${esc(p.title.replace(/ \| Boombastis$/, ""))}"><meta property="og:url" content="${canon}">
 <meta property="og:description" content="${esc(p.description)}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(p.title.replace(/ \| Boombastis$/, ""))}">
@@ -406,7 +406,7 @@ sitemapPage("en"); sitemapPage("id");
     id: "/", name: "Boombastis: free online tools", short_name: "Boombastis",
     description: "Free online tools that run in your browser: PDF, images, text, security and more. Files are never uploaded.",
     lang: "en", dir: "ltr", start_url: "/", scope: "/", display: "standalone", orientation: "any",
-    background_color: "#0b0b0d", theme_color: "#ff3b30", categories: ["utilities", "productivity"],
+    background_color: "#0b0b0d", theme_color: "#0645ad", categories: ["utilities", "productivity"],
     icons: [
       { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
