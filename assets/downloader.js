@@ -151,6 +151,22 @@
     });
   }
   clr.addEventListener("click", function () { inp.value = ""; reset(); say(""); inp.focus(); });
+  // Tool menu: same engine, the heading and hint follow the chosen type.
+  var MODES = {
+    reels: ["Instagram Reels Downloader", "https://www.instagram.com/reel/…"],
+    video: ["Instagram Video Downloader", "https://www.instagram.com/p/…"],
+    photo: ["Instagram Photo Downloader", "https://www.instagram.com/p/…"],
+    post: ["Instagram Post & Carousel Downloader", "https://www.instagram.com/p/…"],
+    audio: ["Instagram Audio Downloader", "Paste a reel or video link"]
+  };
+  try {
+    var mode = new URLSearchParams(location.search).get("mode");
+    if (ig && MODES.hasOwnProperty(mode)) {
+      root.querySelector("h1").textContent = MODES[mode][0]; inp.placeholder = MODES[mode][1];
+      root.querySelector('.ig-modes a[href="?mode=' + mode + '"]').setAttribute("aria-current", "page");
+      if (mode === "audio") root.querySelector(".sub").textContent = "Paste a public reel or video link, then press “Save audio (WAV)” in the results.";
+    }
+  } catch (e) { }
   // Shareable prefill: /twitter-downloader/?url=https://x.com/...
   try { var q = new URLSearchParams(location.search).get("url"); if (q) { inp.value = q; run(q); } } catch (e) { }
 })();
