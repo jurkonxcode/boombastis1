@@ -7,10 +7,12 @@ function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||"[]");return Arr
 function save(){try{localStorage.setItem(KEY,JSON.stringify(favs))}catch(e){}}
 function paint(c){var on=favs.indexOf(c.dataset.slug)>-1,b=c.querySelector(".fav");b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?b.dataset.rem:b.dataset.add)}
 function render(){var n=0,t=S.q.trim().toLowerCase();
-cards.forEach(function(c){var ok=(S.cat==="all"||c.dataset.cats.split(" ").indexOf(S.cat)>-1)&&(!t||c.dataset.text.indexOf(t)>-1)&&(!S.fav||favs.indexOf(c.dataset.slug)>-1);c.hidden=!ok;if(ok){n++;if(t||S.fav||S.cat!=="all")c.closest("details.sm-grp")&&(c.closest("details.sm-grp").open=true)}});
+cards.forEach(function(c){var ok=(S.cat==="all"||c.dataset.cats.split(" ").indexOf(S.cat)>-1)&&(!t||c.dataset.text.indexOf(t)>-1)&&(!S.fav||favs.indexOf(c.dataset.slug)>-1);c.hidden=!ok;if(ok){n++;if(t||S.fav||S.cat!=="all")var g=c.closest("details.sm-grp");if(g&&!g.open){g.open=true;g.dataset.auto="1"}}});
 [].slice.call(document.querySelectorAll(".sm-grp")).forEach(function(g){g.hidden=!g.querySelector(".tcard:not([hidden])")});
 cnt.textContent=n+" "+(n===1?F.dataset.lblOne:F.dataset.lblMany);
 document.body.classList.toggle("searching",!!t);
+/* tutup lagi kategori yang tadi dibuka otomatis oleh pencarian */
+[].slice.call(document.querySelectorAll(".sm-grp")).forEach(function(g){if(!t&&!S.fav&&S.cat==="all"&&g.dataset.auto){g.open=false;delete g.dataset.auto}});
 emp.hidden=n>0;emsg.textContent=S.fav&&!favs.length?F.dataset.nofav:d0}
 cards.forEach(paint);
 document.querySelector(".grid").addEventListener("click",function(e){var b=e.target.closest(".fav");if(!b)return;var c=b.closest(".tcard"),s=c.dataset.slug,i=favs.indexOf(s);

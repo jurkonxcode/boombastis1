@@ -142,7 +142,7 @@ function header(p) {
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="top-in">
 <a class="brand" href="${home}"><img src="/brand/logo-mark.svg" alt="" width="32" height="32"><span>Boom<b>bastis</b></span></a>
-<nav class="main-nav" id="mainNav" aria-label="${t.main}"><span class="nav-quick"><b>${p.lang === "id" ? "Paling sering dipakai" : "Most used"}</b>${[["/instagram-downloader/", "Instagram Downloader"], ["/twitter-downloader/", "Twitter (X) Downloader"], ["/id/kompres-foto/", "Kompres Foto"], ["/pdf-merge/", "Merge PDF"]].map(([u, n]) => `<a href="${u}">${n}</a>`).join("")}</span><a href="${home}#tools">${t.tools}</a><a href="${LEGAL[p.lang][0]}">${t.about}</a><a href="${other}" hreflang="${p.lang === "id" ? "en" : "id"}" lang="${p.lang === "id" ? "en" : "id"}" class="lang">${t.switchTo}</a></nav>
+<nav class="main-nav" id="mainNav" aria-label="${t.main}"><span class="nav-quick"><b>${HOME_SEO[p.lang].pop}</b>${HOME_SEO[p.lang].popList.map((u) => data.tools.find((x) => x.slug === u)).filter(Boolean).map((x) => `<a href="${x.slug}">${icon(x)}<span>${esc(x.name)}</span></a>`).join("")}</span><a href="${home}#tools">${t.tools}</a><a href="${LEGAL[p.lang][0]}">${t.about}</a><a href="${other}" hreflang="${p.lang === "id" ? "en" : "id"}" lang="${p.lang === "id" ? "en" : "id"}" class="lang">${t.switchTo}</a></nav>
 <div class="top-act">
 
 <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="${t.menu}" aria-expanded="false" aria-controls="mainNav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -256,6 +256,23 @@ const HOME_SEO = {
   },
 };
 const HUBS = { en: { pdf: "/pdf-tools/", image: "/image-tools/", text: "/text-tools/", security: "/security-tools/" }, id: {} };
+// Category tile icons (24x24 line icons).
+const CAT_PATHS = {
+  pdf: '<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 13h5M10 17h5"/>',
+  image: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m5 17 5-4 3 3 3-3 4 4"/>',
+  download: '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',
+  text: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-11-4 14"/>',
+  security: '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+  network: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"/>',
+  utility: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+  id: '<path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/>',
+  fin: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+  sport: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',
+  date: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4m8-4v4"/>',
+};
+CAT_PATHS.dev = CAT_PATHS.text;
+CAT_PATHS.util = CAT_PATHS.utility;
+const catIcon = (k) => `<svg class="sm-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAT_PATHS[k] || CAT_PATHS.utility}</svg>`;
 const HOME_RANK = { pdf: 0, image: 1, download: 1.5, security: 2, text: 3, network: 4, utility: 5 };
 
 function baru(lang) {
@@ -294,7 +311,7 @@ ${baru(lang)}
 <h2 class="sec-h">${t.meet}</h2>
 <div class="chips" role="group" aria-label="${t.tools}">${chips}</div>
 <div class="bar"><span id="count" role="status" aria-live="polite">${list.length} ${t.many}</span><button class="favonly" id="favOnly" type="button" aria-pressed="false">${t.fav}</button></div>
-<div class="grid sitemap">${groups.map((g) => `<details class="sm-grp" data-grp="${g.k}"${g.k === "download" || lang === "id" ? " open" : ""}><summary><h3 id="g-${g.k}" class="sm-h">${esc(t.cats[g.k] || g.k)}${HUBS[lang]?.[g.k] ? ` <a class="sm-all" href="${HUBS[lang][g.k]}">${t.seeAll}</a>` : ""}</h3></summary><ul class="sm-list">${g.items.map((x) => card(x, t, num.get(x.slug))).join("")}</ul></details>`).join("")}</div>
+<div class="grid sitemap">${groups.map((g) => `<details class="sm-grp" data-grp="${g.k}"><summary>${catIcon(g.k)}<h3 id="g-${g.k}" class="sm-h">${esc(t.cats[g.k] || g.k)}</h3><small class="sm-n">${g.items.length} ${g.items.length === 1 ? t.one : t.many}</small></summary><ul class="sm-list">${g.items.map((x) => card(x, t, num.get(x.slug))).join("")}</ul>${HUBS[lang]?.[g.k] ? `<a class="sm-all" href="${HUBS[lang][g.k]}">${t.seeAll}</a>` : ""}</details>`).join("")}</div>
 <div class="empty" id="empty" hidden><h2>${t.none}</h2><p id="emptyMsg">${t.noneSub}</p><button class="btn alt" id="reset" type="button">${t.clear}</button></div>
 </section>
 <section class="seo-copy about on" aria-labelledby="whyH"><h2 id="whyH">${S.h}</h2><p>${esc(S.intro)}</p>
