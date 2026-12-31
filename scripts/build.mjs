@@ -258,6 +258,13 @@ const HOME_SEO = {
 const HUBS = { en: { pdf: "/pdf-tools/", image: "/image-tools/", text: "/text-tools/", security: "/security-tools/" }, id: {} };
 const HOME_RANK = { pdf: 0, image: 1, download: 1.5, security: 2, text: 3, network: 4, utility: 5 };
 
+function baru(lang) {
+  const list = data.tools.filter((x) => x.added && (lang === "en" || x.lang === "id")).sort((x, y) => y.added.localeCompare(x.added)).slice(0, 5);
+  if (!list.length) return "";
+  const tgl = (d) => new Date(d + "T00:00:00Z").toLocaleDateString(lang === "id" ? "id-ID" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  return `<div class="baru"><h2>${lang === "id" ? "Baru ditambahkan" : "Recently added"}</h2><p>${lang === "id" ? "Diperbarui" : "Updated"} ${tgl(list[0].added)}</p><ul>${list.map((x) => `<li><a href="${x.slug}">${icon(x)}<b>${esc(x.name)}</b><time datetime="${x.added}">${tgl(x.added)}</time></a></li>`).join("")}</ul></div>`;
+}
+
 function homeBody(lang) {
   const t = T[lang], S = HOME_SEO[lang];
   const base = data.tools.filter((x) => (lang === "id" ? x.lang === "id" : true));
@@ -281,6 +288,7 @@ ${feat(star, t)}<nav class="top-tools" aria-label="${S.pop}"><h2>${S.pop}</h2>${
 <form class="finder" id="finder" role="search" data-lbl-one="${t.one}" data-lbl-many="${t.many}" data-lbl-fav="${t.fav}" data-nofav="${esc(t.noFav)}">
 <svg class="mag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
 <label class="sr" for="q">${t.search}</label><input id="q" type="search" name="q" placeholder="${t.ph}" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">Ctrl K</kbd><button class="go" type="submit">${t.go}</button></form></section>
+${baru(lang)}
 <section id="tools" class="catalog" aria-label="${t.tools}">
 <h2 class="sec-h">${t.meet}</h2>
 <div class="chips" role="group" aria-label="${t.tools}">${chips}</div>

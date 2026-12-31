@@ -274,3 +274,13 @@ main.home .hero .finder{margin:0;padding:0;width:100%}
 .hasil{border:2px solid var(--lnk);border-radius:10px;padding:12px}
 .hasil strong{display:block;font-size:1.8rem;color:var(--lnk);line-height:1.3}
 .hasil p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:5px 0;border-top:1px solid var(--line);font-size:.92rem}
+
+/* baru ditambahkan */
+.baru{max-width:760px;margin:0 auto 24px;padding:0 16px;text-align:left}
+.baru h2{margin:0;font-size:1.15rem}.baru p{margin:0 0 6px;color:var(--sub);font-size:.82rem}
+.baru ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.baru li{border-bottom:1px solid var(--line)}
+.baru a{display:flex;align-items:center;gap:10px;padding:9px 0;text-decoration:none;color:var(--text)}
+.baru svg{flex:0 0 28px;width:28px;height:28px}
+.baru b{flex:1;font-size:.92rem;line-height:1.3}
+.baru time{color:var(--sub);font-size:.78rem;white-space:nowrap}

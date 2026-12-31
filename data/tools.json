@@ -170,7 +170,7 @@
    "name": "Kalkulator THR",
    "desc": "Hitung THR penuh atau prorata plus batas bayar.",
    "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"kalkulator-thr\"><rect x=\"4\" y=\"9.500\" width=\"16\" height=\"10.500\" rx=\"2.500\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M3.500 9.500h17v-3h-17zM12 6.500V20M12 6.500C10 6.500 8 5.500 8 4s2.200-1.200 4 2.500zm0 0c2 0 4-1 4-2.500s-2.200-1.200-4 2.500z\"/></svg>",
-   "added": "2026-12-31"
+   "added": "2027-01-15"
   },
   {
    "slug": "/id/pace-lari/",
@@ -481,7 +481,8 @@
    ],
    "name": "Kalkulator Gaji Bersih",
    "desc": "Hitung take home pay setelah BPJS dan PPh 21 TER.",
-   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"kalkulator-gaji-bersih\"><rect x=\"3.500\" y=\"6.500\" width=\"17\" height=\"12.500\" rx=\"3\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M3.500 10h17M15.500 14.500h2.500M7 6.500l8-2.500 1 2.500\"/></svg>"
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"kalkulator-gaji-bersih\"><rect x=\"3.500\" y=\"6.500\" width=\"17\" height=\"12.500\" rx=\"3\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M3.500 10h17M15.500 14.500h2.500M7 6.500l8-2.500 1 2.500\"/></svg>",
+   "added": "2026-12-06"
   },
   {
    "slug": "/id/hitung-weton/",
@@ -491,7 +492,8 @@
    ],
    "name": "Hitung Weton dan Cek Weton Jodoh",
    "desc": "Cari weton, neptu, dan weton jodoh dari tanggal lahir.",
-   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"hitung-weton\"><rect x=\"3.500\" y=\"5\" width=\"17\" height=\"15.500\" rx=\"3\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M3.500 10h17M8 3v4M16 3v4\"/><path d=\"M13.500 12.500a3 3 0 1 0 1.500 5 3.500 3.500 0 0 1-1.500-5z\"/></svg>"
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"hitung-weton\"><rect x=\"3.500\" y=\"5\" width=\"17\" height=\"15.500\" rx=\"3\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M3.500 10h17M8 3v4M16 3v4\"/><path d=\"M13.500 12.500a3 3 0 1 0 1.500 5 3.500 3.500 0 0 1-1.500-5z\"/></svg>",
+   "added": "2026-12-06"
   },
   {
    "slug": "/id/pembuat-kwitansi/",
@@ -501,7 +503,8 @@
    ],
    "name": "Pembuat Kwitansi Online",
    "desc": "Buat kwitansi dengan terbilang, cetak atau simpan PDF.",
-   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"pembuat-kwitansi\"><path d=\"M6.500 3.500h11v17l-2-1.500-1.800 1.500-1.700-1.500-1.700 1.500L8.500 19l-2 1.500z\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M9.500 8.500h5M9.500 12h5M9.500 15.500h2.500\"/></svg>"
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"pembuat-kwitansi\"><path d=\"M6.500 3.500h11v17l-2-1.500-1.800 1.500-1.700-1.500-1.700 1.500L8.500 19l-2 1.500z\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M9.500 8.500h5M9.500 12h5M9.500 15.500h2.500\"/></svg>",
+   "added": "2026-12-06"
   },
   {
    "slug": "/id/tanda-tangan-transparan/",
@@ -521,7 +524,8 @@
    ],
    "name": "Kalkulator KPR dan Cicilan",
    "desc": "Perkiraan cicilan rumah, motor, atau barang.",
-   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"kalkulator-kpr\"><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"#2e7d32\"/><path transform=\"translate(3.6 3.6) scale(.7)\" d=\"M3 11l9-8 9 8M5 10v11h14V10M9 21v-6h6v6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"kalkulator-kpr\"><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"#2e7d32\"/><path transform=\"translate(3.6 3.6) scale(.7)\" d=\"M3 11l9-8 9 8M5 10v11h14V10M9 21v-6h6v6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+   "added": "2026-12-31"
   },
   {
    "slug": "/id/kalkulator-diskon/",
@@ -531,7 +535,8 @@
    ],
    "name": "Kalkulator Diskon dan Persen",
    "desc": "Harga setelah diskon dan hitungan persen.",
-   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"kalkulator-diskon\"><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"#2e7d32\"/><path transform=\"translate(3.6 3.6) scale(.7)\" d=\"M19 5L5 19M7 7h.01M17 17h.01\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"kalkulator-diskon\"><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"#2e7d32\"/><path transform=\"translate(3.6 3.6) scale(.7)\" d=\"M19 5L5 19M7 7h.01M17 17h.01\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+   "added": "2026-12-31"
   }
  ],
  "site": {
