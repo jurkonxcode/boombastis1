@@ -243,3 +243,14 @@ main.home .hero .finder{margin:0;padding:0;width:100%}
 .sf-cols{justify-content:stretch;justify-items:start}
 .sf-cols nav{display:block;position:static;margin:0;padding:0;text-align:left}
 .sf-cols nav{width:100%}
+
+/* footer DME */
+.sf{background:#000;border-top-color:#c5246d;color:#fff}
+.sf .sf-brand>a,.sf-cols h2{color:#fff}
+.sf-brand p,.sf-end{color:#b9b9c0}
+.sf a{color:#f26aa8}
+.sf .sf-all{background:#c5246d;color:#fff}
+.sf-end{border-top-color:#2e2e33}
+.sf .copy-by{display:block;color:#b9b9c0}
+.sf .copy-by::after{content:none}
+.sf .sf-dme{font-weight:700;color:#f26aa8;text-decoration:underline;padding:8px 0}
