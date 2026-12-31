@@ -182,8 +182,7 @@
     video: ["Instagram Video Downloader", "https://www.instagram.com/p/…"],
     photo: ["Instagram Photo Downloader", "https://www.instagram.com/p/…"],
     post: ["Instagram Post & Carousel Downloader", "https://www.instagram.com/p/…"],
-    audio: ["Instagram Audio Downloader", "Paste a reel or video link"],
-    avatar: ["Instagram Profile Photo Downloader", "@username or profile link"]
+    audio: ["Instagram Audio Downloader", "Paste a reel or video link"]
   } : {
     video: ["Twitter (X) Video Downloader", "https://x.com/user/status/…"],
     gif: ["Twitter (X) GIF Downloader", "https://x.com/user/status/…"],
