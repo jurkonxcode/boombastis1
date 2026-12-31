@@ -34,6 +34,65 @@
   function looksOk(v) { try { var u = new URL(v); return (u.protocol === "https:" || u.protocol === "http:") && HOSTS[platform].test(u.hostname); } catch (e) { return false; } }
   function reset() { res.hidden = true; list.textContent = ""; thumb.removeAttribute("src"); thumb.hidden = true; }
   var busy = false, seq = 0;
+  var ig = platform === "instagram", KEY = "bb-ig-recent", extra = document.createElement("div"), hist = document.createElement("div");
+  extra.className = "dl-extra"; hist.className = "dl-hist"; res.appendChild(extra);
+  if (ig) res.parentNode.insertBefore(hist, res.nextSibling);
+
+  function button(parent, text, fn) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn alt"; b.textContent = text;
+    b.addEventListener("click", function () { fn(b); }); parent.appendChild(b); return b;
+  }
+  function save(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 30000);
+  }
+  function grab(href) { return fetch(href).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }); }
+  function task(b, work) {
+    var t = b.textContent; b.disabled = true; say("Preparing the file…");
+    work().then(function () { say("Saved."); }, function () { say("Could not prepare the file. Look up the link again, or use the buttons above.", true); })
+      .then(function () { b.disabled = false; b.textContent = t; });
+  }
+  function zip(items) {
+    var z = new window.JSZip();
+    // One at a time, to keep memory low on phones.
+    return items.reduce(function (p, it, i) {
+      return p.then(function () { return grab(it.href); }).then(function (buf) { z.file("instagram-" + (i + 1) + "." + String(it.ext).replace(/[^a-z0-9]/gi, ""), buf); });
+    }, Promise.resolve()).then(function () { return z.generateAsync({ type: "blob" }); }).then(function (blob) { save(blob, "instagram-all.zip"); });
+  }
+  function wav(a) {
+    var ch = Math.min(2, a.numberOfChannels), size = a.length * ch * 2, v = new DataView(new ArrayBuffer(44 + size)), o = 44;
+    function str(p, s) { for (var i = 0; i < s.length; i++) v.setUint8(p + i, s.charCodeAt(i)); }
+    str(0, "RIFF"); v.setUint32(4, 36 + size, true); str(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true);
+    v.setUint32(24, a.sampleRate, true); v.setUint32(28, a.sampleRate * ch * 2, true); v.setUint16(32, ch * 2, true); v.setUint16(34, 16, true); str(36, "data"); v.setUint32(40, size, true);
+    var data = []; for (var c = 0; c < ch; c++) data.push(a.getChannelData(c));
+    for (var i = 0; i < a.length; i++) for (var k = 0; k < ch; k++, o += 2) v.setInt16(o, Math.max(-1, Math.min(1, data[k][i])) * 32767, true);
+    return new Blob([v], { type: "audio/wav" });
+  }
+  function audio(href) {
+    var AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
+    return grab(href).then(function (buf) { return ctx.decodeAudioData(buf); }).then(function (a) { save(wav(a), "instagram-audio.wav"); })
+      .finally(function () { ctx.close(); });
+  }
+  function extras(items) {
+    extra.textContent = "";
+    if (!ig) return;
+    var own = items.filter(function (it) { return !it.direct && /^https:\/\//.test(it.href); }); // only proxied files allow fetch
+    if (own.length > 1 && window.JSZip) button(extra, "Download all (ZIP)", function (b) { task(b, function () { return zip(own); }); });
+    if (window.AudioContext || window.webkitAudioContext) own.filter(function (it) { return it.type === "video"; }).forEach(function (it, i, all) {
+      button(extra, "Save audio (WAV)" + (all.length > 1 ? " " + (i + 1) : ""), function (b) { task(b, function () { return audio(it.href); }); });
+    });
+  }
+  function recent() { try { var a = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function store(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) { } drawRecent(); }
+  function drawRecent() {
+    hist.textContent = "";
+    var a = recent(); if (!ig || !a.length) return;
+    var h = document.createElement("b"); h.textContent = "Recent links (saved only in this browser)"; hist.appendChild(h);
+    a.forEach(function (u) { button(hist, u.replace(/^https?:\/\/(www\.)?instagram\.com/i, "").split("?")[0], function () { inp.value = u; run(u); }); });
+    button(hist, "Clear history", function () { store([]); });
+  }
+  drawRecent();
 
   function render(r) {
     reset();
@@ -53,6 +112,7 @@
       a.appendChild(s); a.appendChild(e);
       list.appendChild(a);
     });
+    extras(r.items || []);
     res.hidden = !list.children.length;
     if (!list.children.length) say(S.no_media, true); else say(S.ok);
   }
@@ -62,6 +122,7 @@
     var v = clean(raw);
     if (!v) { say(S.need, true); return; }
     if (!looksOk(v)) { reset(); say(S.bad, true); return; }
+    if (ig && /\/stories\//i.test(v)) { reset(); say("Stories and highlights need an Instagram login, so they are not supported.", true); return; }
     if (!SB || !SB.url || !SB.key) { say(S.off, true); return; }
     busy = true; var n = ++seq;
     go.disabled = true; go.textContent = "…"; reset(); say(S.load);
@@ -73,7 +134,7 @@
       .then(function (r) { return r.json().catch(function () { return { ok: false, error: "upstream" }; }); })
       .then(function (j) {
         if (n !== seq) return;
-        if (j && j.ok) render(j);
+        if (j && j.ok) { render(j); if (ig) store([v].concat(recent().filter(function (u) { return u !== v; })).slice(0, 5)); }
         else { var k = j && j.error; say(k === "wrong_platform" ? S.wrong : (S[k] || S.upstream), true); }
       })
       .catch(function () { if (n === seq) say(S.net, true); })

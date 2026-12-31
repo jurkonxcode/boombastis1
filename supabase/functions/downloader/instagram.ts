@@ -52,7 +52,7 @@ function fromMedia(m: any): Part {
   const items: IgItem[] = [];
   let thumb = "";
   const many = kids.length > 1;
-  kids.slice(0, 12).forEach((n: any, i: number) => {
+  kids.slice(0, 20).forEach((n: any, i: number) => {
     const vid = n.video_url || (n.video_versions && n.video_versions[0] && n.video_versions[0].url);
     const img = n.display_url || (n.image_versions2 && n.image_versions2.candidates && n.image_versions2.candidates[0] && n.image_versions2.candidates[0].url) ||
       (Array.isArray(n.display_resources) && n.display_resources.length ? n.display_resources[n.display_resources.length - 1].src : "");

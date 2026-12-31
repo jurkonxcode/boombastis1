@@ -222,7 +222,7 @@ export async function resolveInstagram(p: Parsed, env: Env, f: F): Promise<Resul
       const isImg = /\.(jpe?g|png|webp)(\?|$)/i.test(c.filename || c.url);
       items.push({ type: isImg ? "image" : "video", label: isImg ? "Photo" : "Video MP4", ext: isImg ? "jpg" : "mp4", url: c.url, proxy: false });
     } else if (c.status === "picker") {
-      c.picker.slice(0, 12).forEach((x, i) => {
+      c.picker.slice(0, 20).forEach((x, i) => {
         const isVid = x.type === "video" || x.type === "gif";
         if (!thumb && x.thumb) thumb = x.thumb;
         items.push({ type: isVid ? "video" : "image", label: `${isVid ? "Video" : "Photo"} ${i + 1}`, ext: isVid ? "mp4" : "jpg", url: x.url, proxy: false });
