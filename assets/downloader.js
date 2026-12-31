@@ -34,9 +34,9 @@
   function looksOk(v) { try { var u = new URL(v); return (u.protocol === "https:" || u.protocol === "http:") && HOSTS[platform].test(u.hostname); } catch (e) { return false; } }
   function reset() { res.hidden = true; list.textContent = ""; thumb.removeAttribute("src"); thumb.hidden = true; }
   var busy = false, seq = 0;
-  var ig = platform === "instagram", KEY = "bb-ig-recent", extra = document.createElement("div"), hist = document.createElement("div");
+  var ig = platform === "instagram", full = ig || platform === "twitter", KEY = ig ? "bb-ig-recent" : "bb-x-recent", extra = document.createElement("div"), hist = document.createElement("div");
   extra.className = "dl-extra"; hist.className = "dl-hist"; res.appendChild(extra);
-  if (ig) res.parentNode.insertBefore(hist, res.nextSibling);
+  if (full) res.parentNode.insertBefore(hist, res.nextSibling);
 
   function button(parent, text, fn) {
     var b = document.createElement("button"); b.type = "button"; b.className = "btn alt"; b.textContent = text;
@@ -57,8 +57,8 @@
     var z = new window.JSZip();
     // One at a time, to keep memory low on phones.
     return items.reduce(function (p, it, i) {
-      return p.then(function () { return grab(it.href); }).then(function (buf) { z.file("instagram-" + (i + 1) + "." + String(it.ext).replace(/[^a-z0-9]/gi, ""), buf); });
-    }, Promise.resolve()).then(function () { return z.generateAsync({ type: "blob" }); }).then(function (blob) { save(blob, "instagram-all.zip"); });
+      return p.then(function () { return grab(it.href); }).then(function (buf) { z.file(platform + "-" + (i + 1) + "." + String(it.ext).replace(/[^a-z0-9]/gi, ""), buf); });
+    }, Promise.resolve()).then(function () { return z.generateAsync({ type: "blob" }); }).then(function (blob) { save(blob, platform + "-all.zip"); });
   }
   function wav(a) {
     var ch = Math.min(2, a.numberOfChannels), size = a.length * ch * 2, v = new DataView(new ArrayBuffer(44 + size)), o = 44;
@@ -71,15 +71,17 @@
   }
   function audio(href) {
     var AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
-    return grab(href).then(function (buf) { return ctx.decodeAudioData(buf); }).then(function (a) { save(wav(a), "instagram-audio.wav"); })
+    return grab(href).then(function (buf) { return ctx.decodeAudioData(buf); }).then(function (a) { save(wav(a), platform + "-audio.wav"); })
       .finally(function () { ctx.close(); });
   }
   function extras(items) {
     extra.textContent = "";
-    if (!ig) return;
+    if (!full) return;
     var own = items.filter(function (it) { return !it.direct && /^https:\/\//.test(it.href); }); // only proxied files allow fetch
+    var got = {}; // X lists several qualities per video (best first): keep one per media
+    own = own.filter(function (it) { var k = String(it.label).split(" · ")[0].replace(/ MP4$/, ""); return got[k] ? false : (got[k] = true); });
     if (own.length > 1 && window.JSZip) button(extra, "Download all (ZIP)", function (b) { task(b, function () { return zip(own); }); });
-    if (window.AudioContext || window.webkitAudioContext) own.filter(function (it) { return it.type === "video"; }).forEach(function (it, i, all) {
+    if (window.AudioContext || window.webkitAudioContext) own.filter(function (it) { return it.type === "video" && !/^GIF/.test(it.label); }).forEach(function (it, i, all) {
       button(extra, "Save audio (WAV)" + (all.length > 1 ? " " + (i + 1) : ""), function (b) { task(b, function () { return audio(it.href); }); });
     });
   }
@@ -87,9 +89,9 @@
   function store(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) { } drawRecent(); }
   function drawRecent() {
     hist.textContent = "";
-    var a = recent(); if (!ig || !a.length) return;
+    var a = recent(); if (!full || !a.length) return;
     var h = document.createElement("b"); h.textContent = "Recent links (saved only in this browser)"; hist.appendChild(h);
-    a.forEach(function (u) { button(hist, u.replace(/^https?:\/\/(www\.)?instagram\.com/i, "").split("?")[0], function () { inp.value = u; run(u); }); });
+    a.forEach(function (u) { button(hist, u.replace(/^https?:\/\/(www\.)?(instagram|twitter|x)\.com/i, "").split("?")[0], function () { inp.value = u; run(u); }); });
     button(hist, "Clear history", function () { store([]); });
   }
   drawRecent();
@@ -134,7 +136,7 @@
       .then(function (r) { return r.json().catch(function () { return { ok: false, error: "upstream" }; }); })
       .then(function (j) {
         if (n !== seq) return;
-        if (j && j.ok) { render(j); if (ig) store([v].concat(recent().filter(function (u) { return u !== v; })).slice(0, 5)); }
+        if (j && j.ok) { render(j); if (full) store([v].concat(recent().filter(function (u) { return u !== v; })).slice(0, 5)); }
         else { var k = j && j.error; say(k === "wrong_platform" ? S.wrong : (S[k] || S.upstream), true); }
       })
       .catch(function () { if (n === seq) say(S.net, true); })
@@ -152,16 +154,21 @@
   }
   clr.addEventListener("click", function () { inp.value = ""; reset(); say(""); inp.focus(); });
   // Tool menu: same engine, the heading and hint follow the chosen type.
-  var MODES = {
+  var MODES = ig ? {
     reels: ["Instagram Reels Downloader", "https://www.instagram.com/reel/…"],
     video: ["Instagram Video Downloader", "https://www.instagram.com/p/…"],
     photo: ["Instagram Photo Downloader", "https://www.instagram.com/p/…"],
     post: ["Instagram Post & Carousel Downloader", "https://www.instagram.com/p/…"],
     audio: ["Instagram Audio Downloader", "Paste a reel or video link"]
+  } : {
+    video: ["Twitter (X) Video Downloader", "https://x.com/user/status/…"],
+    gif: ["Twitter (X) GIF Downloader", "https://x.com/user/status/…"],
+    photo: ["Twitter (X) Photo Downloader", "https://x.com/user/status/…"],
+    audio: ["Twitter (X) Audio Downloader", "Paste a link to a post with video"]
   };
   try {
     var mode = new URLSearchParams(location.search).get("mode");
-    if (ig && MODES.hasOwnProperty(mode)) {
+    if (full && MODES.hasOwnProperty(mode)) {
       root.querySelector("h1").textContent = MODES[mode][0]; inp.placeholder = MODES[mode][1];
       root.querySelector('.ig-modes a[href="?mode=' + mode + '"]').setAttribute("aria-current", "page");
       if (mode === "audio") root.querySelector(".sub").textContent = "Paste a public reel or video link, then press “Save audio (WAV)” in the results.";
