@@ -119,8 +119,31 @@
     if (!list.children.length) say(S.no_media, true); else say(S.ok);
   }
 
+  // Profile photo: accepts @name or a profile link; served by the separate "avatar" function.
+  function avatar(raw) {
+    var v = String(raw || "").trim().replace(/^@/, "");
+    if (/[\/.](instagram\.com|x\.com|twitter\.com)\/|^(instagram|x|twitter)\.com\//i.test(v)) { try { v = new URL(clean(v)).pathname.split("/")[1] || ""; } catch (e) { v = ""; } }
+    if (!(ig ? /^[A-Za-z0-9._]{1,30}$/ : /^[A-Za-z0-9_]{1,15}$/).test(v)) { reset(); say("Type a username or paste a profile link.", true); return; }
+    if (!SB || !SB.url || !SB.key) { say(S.off, true); return; }
+    busy = true; go.disabled = true; reset(); extra.textContent = ""; say("Looking up the profile…");
+    var hd = { "Content-Type": "application/json", apikey: SB.key };
+    if (SB.key.indexOf("sb_") !== 0) hd.Authorization = "Bearer " + SB.key;
+    fetch(SB.url + "/functions/v1/avatar", { method: "POST", headers: hd, body: JSON.stringify({ platform: platform, username: v }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) { say(j.error === "rate_limited" ? S.rate_limited : j.error === "not_found" ? "No profile found with that username." : "The profile photo could not be read right now. Try again later.", true); return; }
+        var url = "data:" + j.mime + ";base64," + j.data, a = document.createElement("a");
+        title.textContent = "@" + j.name; author.textContent = ""; author.hidden = true; thumb.src = url; thumb.hidden = false;
+        a.className = "btn dl-item dl-image"; a.href = url; a.download = j.name + "-profile." + j.mime.split("/")[1].replace("jpeg", "jpg"); a.textContent = "Save profile photo";
+        list.appendChild(a); res.hidden = false; say(S.ok);
+      })
+      .catch(function () { say(S.net, true); })
+      .then(function () { busy = false; go.disabled = false; });
+  }
+
   function run(raw) {
     if (busy) return;
+    if (mode === "avatar") { avatar(raw); return; }
     var v = clean(raw);
     if (!v) { say(S.need, true); return; }
     if (!looksOk(v)) { reset(); say(S.bad, true); return; }
@@ -159,18 +182,22 @@
     video: ["Instagram Video Downloader", "https://www.instagram.com/p/…"],
     photo: ["Instagram Photo Downloader", "https://www.instagram.com/p/…"],
     post: ["Instagram Post & Carousel Downloader", "https://www.instagram.com/p/…"],
-    audio: ["Instagram Audio Downloader", "Paste a reel or video link"]
+    audio: ["Instagram Audio Downloader", "Paste a reel or video link"],
+    avatar: ["Instagram Profile Photo Downloader", "@username or profile link"]
   } : {
     video: ["Twitter (X) Video Downloader", "https://x.com/user/status/…"],
     gif: ["Twitter (X) GIF Downloader", "https://x.com/user/status/…"],
     photo: ["Twitter (X) Photo Downloader", "https://x.com/user/status/…"],
-    audio: ["Twitter (X) Audio Downloader", "Paste a link to a post with video"]
+    audio: ["Twitter (X) Audio Downloader", "Paste a link to a post with video"],
+    avatar: ["Twitter (X) Profile Photo Downloader", "@username or profile link"]
   };
+  var mode = null;
   try {
-    var mode = new URLSearchParams(location.search).get("mode");
+    mode = new URLSearchParams(location.search).get("mode");
     if (full && MODES.hasOwnProperty(mode)) {
       root.querySelector("h1").textContent = MODES[mode][0]; inp.placeholder = MODES[mode][1];
       root.querySelector('.ig-modes a[href="?mode=' + mode + '"]').setAttribute("aria-current", "page");
+      if (mode === "avatar") root.querySelector(".sub").textContent = "Type the username of a public account to save its profile photo.";
       if (mode === "audio") root.querySelector(".sub").textContent = "Paste a public reel or video link, then press “Save audio (WAV)” in the results.";
     }
   } catch (e) { }
