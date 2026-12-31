@@ -1,0 +1,185 @@
+git pull
+git apply update.patch
+node scripts/build.mjs
+node tests/check.mjs
+rm update.patch
+git add -A
+git commit -m "Tambah fitur Instagram downloader dan kartu alat populer"
+git push
+9diff -ruN a/assets/downloader.js b/assets/downloader.js
+--- a/assets/downloader.js	2026-12-31 11:12:44.938770710 +0000
++++ b/assets/downloader.js	2026-12-31 11:12:44.940126655 +0000
+@@ -34,6 +34,65 @@
+   function looksOk(v) { try { var u = new URL(v); return (u.protocol === "https:" || u.protocol === "http:") && HOSTS[platform].test(u.hostname); } catch (e) { return false; } }
+   function reset() { res.hidden = true; list.textContent = ""; thumb.removeAttribute("src"); thumb.hidden = true; }
+   var busy = false, seq = 0;
++  var ig = platform === "instagram", KEY = "bb-ig-recent", extra = document.createElement("div"), hist = document.createElement("div");
++  extra.className = "dl-extra"; hist.className = "dl-hist"; res.appendChild(extra);
++  if (ig) res.parentNode.insertBefore(hist, res.nextSibling);
++
++  function button(parent, text, fn) {
++    var b = document.createElement("button"); b.type = "button"; b.className = "btn alt"; b.textContent = text;
++    b.addEventListener("click", function () { fn(b); }); parent.appendChild(b); return b;
++  }
++  function save(blob, name) {
++    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
++    document.body.appendChild(a); a.click(); a.remove();
++    setTimeout(function () { URL.revokeObjectURL(a.href); }, 30000);
++  }
++  function grab(href) { return fetch(href).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }); }
++  function task(b, work) {
++    var t = b.textContent; b.disabled = true; say("Preparing the file…");
++    work().then(function () { say("Saved."); }, function () { say("Could not prepare the file. Look up the link again, or use the buttons above.", true); })
++      .then(function () { b.disabled = false; b.textContent = t; });
++  }
++  function zip(items) {
++    var z = new window.JSZip();
++    // One at a time, to keep memory low on phones.
++    return items.reduce(function (p, it, i) {
++      return p.then(function () { return grab(it.href); }).then(function (buf) { z.file("instagram-" + (i + 1) + "." + String(it.ext).replace(/[^a-z0-9]/gi, ""), buf); });
++    }, Promise.resolve()).then(function () { return z.generateAsync({ type: "blob" }); }).then(function (blob) { save(blob, "instagram-all.zip"); });
++  }
++  function wav(a) {
++    var ch = Math.min(2, a.numberOfChannels), size = a.length * ch * 2, v = new DataView(new ArrayBuffer(44 + size)), o = 44;
++    function str(p, s) { for (var i = 0; i < s.length; i++) v.setUint8(p + i, s.charCodeAt(i)); }
++    str(0, "RIFF"); v.setUint32(4, 36 + size, true); str(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true);
++    v.setUint32(24, a.sampleRate, true); v.setUint32(28, a.sampleRate * ch * 2, true); v.setUint16(32, ch * 2, true); v.setUint16(34, 16, true); str(36, "data"); v.setUint32(40, size, true);
++    var data = []; for (var c = 0; c < ch; c++) data.push(a.getChannelData(c));
++    for (var i = 0; i < a.length; i++) for (var k = 0; k < ch; k++, o += 2) v.setInt16(o, Math.max(-1, Math.min(1, data[k][i])) * 32767, true);
++    return new Blob([v], { type: "audio/wav" });
++  }
++  function audio(href) {
++    var AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
++    return grab(href).then(function (buf) { return ctx.decodeAudioData(buf); }).then(function (a) { save(wav(a), "instagram-audio.wav"); })
++      .finally(function () { ctx.close(); });
++  }
++  function extras(items) {
++    extra.textContent = "";
++    if (!ig) return;
++    var own = items.filter(function (it) { return !it.direct && /^https:\/\//.test(it.href); }); // only proxied files allow fetch
++    if (own.length > 1 && window.JSZip) button(extra, "Download all (ZIP)", function (b) { task(b, function () { return zip(own); }); });
++    if (window.AudioContext || window.webkitAudioContext) own.filter(function (it) { return it.type === "video"; }).forEach(function (it, i, all) {
++      button(extra, "Save audio (WAV)" + (all.length > 1 ? " " + (i + 1) : ""), function (b) { task(b, function () { return audio(it.href); }); });
++    });
++  }
++  function recent() { try { var a = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
++  function store(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) { } drawRecent(); }
++  function drawRecent() {
++    hist.textContent = "";
++    var a = recent(); if (!ig || !a.length) return;
++    var h = document.createElement("b"); h.textContent = "Recent links (saved only in this browser)"; hist.appendChild(h);
++    a.forEach(function (u) { button(hist, u.replace(/^https?:\/\/(www\.)?instagram\.com/i, "").split("?")[0], function () { inp.value = u; run(u); }); });
++    button(hist, "Clear history", function () { store([]); });
++  }
++  drawRecent();
+ 
+   function render(r) {
+     reset();
+@@ -53,6 +112,7 @@
+       a.appendChild(s); a.appendChild(e);
+       list.appendChild(a);
+     });
++    extras(r.items || []);
+     res.hidden = !list.children.length;
+     if (!list.children.length) say(S.no_media, true); else say(S.ok);
+   }
+@@ -62,6 +122,7 @@
+     var v = clean(raw);
+     if (!v) { say(S.need, true); return; }
+     if (!looksOk(v)) { reset(); say(S.bad, true); return; }
++    if (ig && /\/stories\//i.test(v)) { reset(); say("Stories and highlights need an Instagram login, so they are not supported.", true); return; }
+     if (!SB || !SB.url || !SB.key) { say(S.off, true); return; }
+     busy = true; var n = ++seq;
+     go.disabled = true; go.textContent = "…"; reset(); say(S.load);
+@@ -73,7 +134,7 @@
+       .then(function (r) { return r.json().catch(function () { return { ok: false, error: "upstream" }; }); })
+       .then(function (j) {
+         if (n !== seq) return;
+-        if (j && j.ok) render(j);
++        if (j && j.ok) { render(j); if (ig) store([v].concat(recent().filter(function (u) { return u !== v; })).slice(0, 5)); }
+         else { var k = j && j.error; say(k === "wrong_platform" ? S.wrong : (S[k] || S.upstream), true); }
+       })
+       .catch(function () { if (n === seq) say(S.net, true); })
+diff -ruN a/assets/redesign.css b/assets/redesign.css
+--- a/assets/redesign.css	2026-12-31 11:12:44.933004873 +0000
++++ b/assets/redesign.css	2026-12-31 11:12:44.934046842 +0000
+@@ -166,3 +166,16 @@
+ .checker{display:inline-block;max-width:100%;border:1px solid var(--line);background-color:#fff;background-image:linear-gradient(45deg,#e5e5e5 25%,transparent 25%,transparent 75%,#e5e5e5 75%),linear-gradient(45deg,#e5e5e5 25%,transparent 25%,transparent 75%,#e5e5e5 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+ .checker canvas{display:block;max-width:100%;height:auto}
+ input[type=range].in{padding:0;border:0;background:none}
++
++/* Most used tools: first one is the wide lead tile */
++.top-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0;text-align:left}
++.top-tools h2{grid-column:1/-1;font-size:1.15rem;margin:0}
++.top-tools a{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-decoration:none}
++.top-tools a:first-of-type{grid-column:1/-1;background:#0645ad;border-color:#0645ad;color:#fff}
++.top-tools a:hover{border-color:var(--lnk)}
++.top-tools a:focus-visible{outline:3px solid var(--lnk);outline-offset:2px}
++.top-tools b{line-height:1.3}
++.top-tools small{font-size:.82rem;line-height:1.4;opacity:.8}
++@media(min-width:720px){.top-tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
++.dl-extra,.dl-hist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
++.dl-hist b{width:100%}
+diff -ruN a/scripts/build.mjs b/scripts/build.mjs
+--- a/scripts/build.mjs	2026-12-31 11:12:44.928181120 +0000
++++ b/scripts/build.mjs	2026-12-31 11:12:44.929259985 +0000
+@@ -205,7 +205,7 @@
+ // Visible home copy. The same FAQ feeds the FAQPage JSON-LD, so markup always matches what people read.
+ const HOME_SEO = {
+   en: {
+-    pop: "Popular", popList: ["/pdf-merge/", "/pdf-compress/", "/jpg-to-pdf/", "/image-compressor/", "/qr-code-generator/", "/password-generator/"],
++    pop: "Most used", popList: ["/instagram-downloader/", "/pdf-merge/", "/pdf-compress/", "/jpg-to-pdf/", "/image-compressor/", "/qr-code-generator/"],
+     h: "Free online tools that never upload your files",
+     intro: "Boombastis is a collection of free online tools for everyday work: merge, split and compress PDF files, compress images, count words, format JSON, generate passwords and QR codes, test your typing speed and more. Every tool runs in your browser, so your files and passwords stay on your device.",
+     howH: "How it works", how: ["Pick a tool. Search above or choose a category.", "Add your file or text. It is processed on your device.", "Download or copy the result. No account, no watermark."],
+@@ -218,7 +218,7 @@
+     ],
+   },
+   id: {
+-    pop: "Populer", popList: ["/id/kalkulator-gaji-bersih/", "/id/hitung-weton/", "/id/pembuat-kwitansi/", "/id/kalkulator-thr/", "/id/kompres-foto/", "/id/terbilang/"],
++    pop: "Paling sering dipakai", popList: ["/instagram-downloader/", "/id/kalkulator-gaji-bersih/", "/id/hitung-weton/", "/id/pembuat-kwitansi/", "/id/kalkulator-thr/", "/id/kompres-foto/"],
+     h: "Alat online gratis yang tidak mengunggah file Anda",
+     intro: "Boombastis adalah kumpulan alat online gratis untuk keperluan sehari-hari: kalkulator gaji bersih, hitung weton, pembuat kwitansi, terbilang angka ke huruf, kalkulator THR, hitung pace lari, hitung umur, kompres foto, konversi JSON ke CSV, dan tes kecepatan mengetik. Semua berjalan di browser, jadi file dan data Anda tetap di perangkat sendiri.",
+     howH: "Cara memakainya", how: ["Pilih alat. Cari di atas atau pilih kategori.", "Masukkan angka, teks, atau file. Diproses di perangkat Anda.", "Salin atau unduh hasilnya. Tanpa akun, tanpa watermark."],
+@@ -255,7 +255,7 @@
+ <form class="finder" id="finder" role="search" data-lbl-one="${t.one}" data-lbl-many="${t.many}" data-lbl-fav="${t.fav}" data-nofav="${esc(t.noFav)}">
+ <svg class="mag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+ <label class="sr" for="q">${t.search}</label><input id="q" type="search" name="q" placeholder="${t.ph}" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">Ctrl K</kbd><button class="go" type="submit">${t.go}</button></form>
+-${feat(star, t)}<nav class="pop" aria-label="${S.pop}"><span>${S.pop}</span>${pop.map((x) => `<a href="${x.slug}">${esc(x.name)}</a>`).join("")}</nav><p class="also" id="also"></p></section>
++${feat(star, t)}<nav class="top-tools" aria-label="${S.pop}"><h2>${S.pop}</h2>${pop.map((x) => `<a href="${x.slug}">${icon(x)}<b>${esc(x.name)}</b><small>${esc(x.desc)}</small></a>`).join("")}</nav><p class="also" id="also"></p></section>
+ <section id="tools" class="catalog" aria-label="${t.tools}">
+ <h2 class="sec-h">${t.meet}</h2>
+ <div class="chips" role="group" aria-label="${t.tools}">${chips}</div>
+diff -ruN a/src/pages/instagram-downloader/index.html b/src/pages/instagram-downloader/index.html
+--- a/src/pages/instagram-downloader/index.html	2026-12-31 11:12:44.944217976 +0000
++++ b/src/pages/instagram-downloader/index.html	2026-12-31 11:12:44.945203686 +0000
+@@ -1,4 +1,4 @@
+-<!--meta {"url":"/instagram-downloader/","lang":"en","title":"Instagram Video, Reel & Photo Downloader Free | Boombastis","description":"Download public Instagram reels, videos and photos by pasting the link. Free, no login, no app. Original quality, saved straight to your device.","og":"/og.png","ld":["{\"@context\":\"https://schema.org\",\"@type\":\"WebApplication\",\"name\":\"Instagram Downloader\",\"url\":\"{{ORIGIN}}/instagram-downloader/\",\"applicationCategory\":\"UtilitiesApplication\",\"operatingSystem\":\"Any\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\"},\"inLanguage\":\"en\"}","{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Do I need to log in to Instagram?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. You never enter your Instagram username or password here. The tool only works with public posts, so it does not need your account.\"}},{\"@type\":\"Question\",\"name\":\"Can I download a private account's post or a story?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Private posts, close-friends stories and anything that needs a login are not available. Only public content works.\"}},{\"@type\":\"Question\",\"name\":\"Why does my link fail?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Check that you copied a post, reel or TV link that contains /p/, /reel/ or /tv/. Profile links and story links are not supported. A deleted or private post also fails. If a public post still fails, try again later, because Instagram sometimes blocks lookups for a short time.\"}},{\"@type\":\"Question\",\"name\":\"How do I save a carousel with many photos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Paste the carousel link. Each photo or video appears as its own button, so you can save them one by one.\"}},{\"@type\":\"Question\",\"name\":\"Where does the file go on my phone?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"It goes to your browser's download folder. On iPhone, open the Downloads list in Safari and choose Save to Photos from the share menu if you want it in your gallery.\"}},{\"@type\":\"Question\",\"name\":\"Is my link or file stored?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Your link is sent to our server to look up the media. We keep no copy of the link or of the file, only an anonymous count of requests (platform, result and country) to prevent abuse. The file itself goes from the platform to your device.\"}},{\"@type\":\"Question\",\"name\":\"Is this tool affiliated with Instagram or Meta?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Boombastis is an independent site and is not affiliated with, endorsed by or connected to Instagram or Meta. All trademarks belong to their owners.\"}}]}"],"scripts":["/assets/sb-config.js","/assets/downloader.js?v=1"]}-->
++<!--meta {"url":"/instagram-downloader/","lang":"en","title":"Instagram Video, Reel & Photo Downloader Free | Boombastis","description":"Download public Instagram reels, videos and photos by pasting the link. Free, no login, no app. Original quality, saved straight to your device.","og":"/og.png","ld":["{\"@context\":\"https://schema.org\",\"@type\":\"WebApplication\",\"name\":\"Instagram Downloader\",\"url\":\"{{ORIGIN}}/instagram-downloader/\",\"applicationCategory\":\"UtilitiesApplication\",\"operatingSystem\":\"Any\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\"},\"inLanguage\":\"en\"}","{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Do I need to log in to Instagram?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. You never enter your Instagram username or password here. The tool only works with public posts, so it does not need your account.\"}},{\"@type\":\"Question\",\"name\":\"Can I download a private account's post or a story?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Private posts, close-friends stories and anything that needs a login are not available. Only public content works.\"}},{\"@type\":\"Question\",\"name\":\"Why does my link fail?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Check that you copied a post, reel or TV link that contains /p/, /reel/ or /tv/. Profile links and story links are not supported. A deleted or private post also fails. If a public post still fails, try again later, because Instagram sometimes blocks lookups for a short time.\"}},{\"@type\":\"Question\",\"name\":\"How do I save a carousel with many photos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Paste the carousel link. Each photo or video appears as its own button, so you can save them one by one.\"}},{\"@type\":\"Question\",\"name\":\"Where does the file go on my phone?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"It goes to your browser's download folder. On iPhone, open the Downloads list in Safari and choose Save to Photos from the share menu if you want it in your gallery.\"}},{\"@type\":\"Question\",\"name\":\"Is my link or file stored?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Your link is sent to our server to look up the media. We keep no copy of the link or of the file, only an anonymous count of requests (platform, result and country) to prevent abuse. The file itself goes from the platform to your device.\"}},{\"@type\":\"Question\",\"name\":\"Is this tool affiliated with Instagram or Meta?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Boombastis is an independent site and is not affiliated with, endorsed by or connected to Instagram or Meta. All trademarks belong to their owners.\"}}]}"],"scripts":["/assets/sb-config.js","/assets/vendor/jszip.min.js","/assets/downloader.js?v=2"]}-->
+ <section class="on" id="dl" data-platform="instagram">
+ <h1>Instagram Downloader</h1><p class="sub">Paste the link of a public Instagram reel, video or photo post and save it to your device.</p>
+ <p class="dl-badge"><i aria-hidden="true"></i>Public reels, videos, photos and carousel posts · no login</p>
+diff -ruN a/supabase/functions/downloader/core.ts b/supabase/functions/downloader/core.ts
+--- a/supabase/functions/downloader/core.ts	2026-12-31 11:12:44.953674526 +0000
++++ b/supabase/functions/downloader/core.ts	2026-12-31 11:12:44.954675340 +0000
+@@ -222,7 +222,7 @@
+       const isImg = /\.(jpe?g|png|webp)(\?|$)/i.test(c.filename || c.url);
+       items.push({ type: isImg ? "image" : "video", label: isImg ? "Photo" : "Video MP4", ext: isImg ? "jpg" : "mp4", url: c.url, proxy: false });
+     } else if (c.status === "picker") {
+-      c.picker.slice(0, 12).forEach((x, i) => {
++      c.picker.slice(0, 20).forEach((x, i) => {
+         const isVid = x.type === "video" || x.type === "gif";
+         if (!thumb && x.thumb) thumb = x.thumb;
+         items.push({ type: isVid ? "video" : "image", label: `${isVid ? "Video" : "Photo"} ${i + 1}`, ext: isVid ? "mp4" : "jpg", url: x.url, proxy: false });
+diff -ruN a/supabase/functions/downloader/instagram.ts b/supabase/functions/downloader/instagram.ts
+--- a/supabase/functions/downloader/instagram.ts	2026-12-31 11:12:44.949000686 +0000
++++ b/supabase/functions/downloader/instagram.ts	2026-12-31 11:12:44.950012249 +0000
+@@ -52,7 +52,7 @@
+   const items: IgItem[] = [];
+   let thumb = "";
+   const many = kids.length > 1;
+-  kids.slice(0, 12).forEach((n: any, i: number) => {
++  kids.slice(0, 20).forEach((n: any, i: number) => {
+     const vid = n.video_url || (n.video_versions && n.video_versions[0] && n.video_versions[0].url);
+     const img = n.display_url || (n.image_versions2 && n.image_versions2.candidates && n.image_versions2.candidates[0] && n.image_versions2.candidates[0].url) ||
+       (Array.isArray(n.display_resources) && n.display_resources.length ? n.display_resources[n.display_resources.length - 1].src : "");

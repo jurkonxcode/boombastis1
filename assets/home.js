@@ -7,7 +7,7 @@ function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||"[]");return Arr
 function save(){try{localStorage.setItem(KEY,JSON.stringify(favs))}catch(e){}}
 function paint(c){var on=favs.indexOf(c.dataset.slug)>-1,b=c.querySelector(".fav");b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?b.dataset.rem:b.dataset.add)}
 function render(){var n=0,t=S.q.trim().toLowerCase();
-cards.forEach(function(c){var ok=(S.cat==="all"||c.dataset.cats.split(" ").indexOf(S.cat)>-1)&&(!t||c.dataset.text.indexOf(t)>-1)&&(!S.fav||favs.indexOf(c.dataset.slug)>-1);c.hidden=!ok;if(ok)n++});
+cards.forEach(function(c){var ok=(S.cat==="all"||c.dataset.cats.split(" ").indexOf(S.cat)>-1)&&(!t||c.dataset.text.indexOf(t)>-1)&&(!S.fav||favs.indexOf(c.dataset.slug)>-1);c.hidden=!ok;if(ok){n++;if(t||S.fav||S.cat!=="all")c.closest("details.sm-grp")&&(c.closest("details.sm-grp").open=true)}});
 [].slice.call(document.querySelectorAll(".sm-grp")).forEach(function(g){g.hidden=!g.querySelector(".tcard:not([hidden])")});
 cnt.textContent=n+" "+(n===1?F.dataset.lblOne:F.dataset.lblMany);
 emp.hidden=n>0;emsg.textContent=S.fav&&!favs.length?F.dataset.nofav:d0}

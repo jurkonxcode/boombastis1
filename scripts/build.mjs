@@ -205,7 +205,7 @@ function feat(x, t) {
 // Visible home copy. The same FAQ feeds the FAQPage JSON-LD, so markup always matches what people read.
 const HOME_SEO = {
   en: {
-    pop: "Most used", popList: ["/instagram-downloader/", "/pdf-merge/", "/pdf-compress/", "/jpg-to-pdf/", "/image-compressor/", "/qr-code-generator/"],
+    pop: "Most used", popList: ["/instagram-downloader/", "/id/kompres-foto/", "/pdf-merge/", "/image-compressor/", "/twitter-downloader/", "/exif-remover/"],
     h: "Free online tools that never upload your files",
     intro: "Boombastis is a collection of free online tools for everyday work: merge, split and compress PDF files, compress images, count words, format JSON, generate passwords and QR codes, test your typing speed and more. Every tool runs in your browser, so your files and passwords stay on your device.",
     howH: "How it works", how: ["Pick a tool. Search above or choose a category.", "Add your file or text. It is processed on your device.", "Download or copy the result. No account, no watermark."],
@@ -218,7 +218,7 @@ const HOME_SEO = {
     ],
   },
   id: {
-    pop: "Paling sering dipakai", popList: ["/instagram-downloader/", "/id/kalkulator-gaji-bersih/", "/id/hitung-weton/", "/id/pembuat-kwitansi/", "/id/kalkulator-thr/", "/id/kompres-foto/"],
+    pop: "Paling sering dipakai", popList: ["/instagram-downloader/", "/id/kompres-foto/", "/pdf-merge/", "/image-compressor/", "/twitter-downloader/", "/id/tes-kecepatan-mengetik/"],
     h: "Alat online gratis yang tidak mengunggah file Anda",
     intro: "Boombastis adalah kumpulan alat online gratis untuk keperluan sehari-hari: kalkulator gaji bersih, hitung weton, pembuat kwitansi, terbilang angka ke huruf, kalkulator THR, hitung pace lari, hitung umur, kompres foto, konversi JSON ke CSV, dan tes kecepatan mengetik. Semua berjalan di browser, jadi file dan data Anda tetap di perangkat sendiri.",
     howH: "Cara memakainya", how: ["Pilih alat. Cari di atas atau pilih kategori.", "Masukkan angka, teks, atau file. Diproses di perangkat Anda.", "Salin atau unduh hasilnya. Tanpa akun, tanpa watermark."],
@@ -252,15 +252,16 @@ function homeBody(lang) {
   const chips = `<button class="chip" type="button" data-cat="all" aria-pressed="true">${t.all}</button>` + used.map((k) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="false">${t.cats[k]}</button>`).join("");
   return `<section class="hero"><div class="pals" aria-hidden="true"><span class="pal p1"><i></i><i></i></span><span class="pal p2"><i></i><i></i></span><span class="pal p3"><i></i><i></i></span><span class="pal p4"><i></i><i></i></span></div><span class="hb-badge">${t.badge}</span><h1>${t.h1}</h1><p>${t.sub}</p>
 <p class="tw-line"><span class="tw-pre">${t.twPre}</span> <button class="tw-word" id="twWord" type="button" data-items="${esc(JSON.stringify(t.tw))}"><span class="tw-txt">${esc(t.tw[0][0])}</span><span class="tw-cur" aria-hidden="true"></span></button></p>
+<form class="ig-go" action="/instagram-downloader/" method="get"><label for="igUrl">${lang === "id" ? "Unduh dari Instagram" : "Download from Instagram"}</label><input id="igUrl" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="${lang === "id" ? "Tempel link reel atau foto" : "Paste a reel or photo link"}"><button type="submit">${lang === "id" ? "Unduh" : "Download"}</button></form>
+${feat(star, t)}<nav class="top-tools" aria-label="${S.pop}"><h2>${S.pop}</h2>${pop.map((x) => `<a href="${x.slug}">${icon(x)}<b>${esc(x.name)}</b></a>`).join("")}</nav><p class="also" id="also"></p>
 <form class="finder" id="finder" role="search" data-lbl-one="${t.one}" data-lbl-many="${t.many}" data-lbl-fav="${t.fav}" data-nofav="${esc(t.noFav)}">
 <svg class="mag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-<label class="sr" for="q">${t.search}</label><input id="q" type="search" name="q" placeholder="${t.ph}" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">Ctrl K</kbd><button class="go" type="submit">${t.go}</button></form>
-${feat(star, t)}<nav class="top-tools" aria-label="${S.pop}"><h2>${S.pop}</h2>${pop.map((x) => `<a href="${x.slug}">${icon(x)}<b>${esc(x.name)}</b><small>${esc(x.desc)}</small></a>`).join("")}</nav><p class="also" id="also"></p></section>
+<label class="sr" for="q">${t.search}</label><input id="q" type="search" name="q" placeholder="${t.ph}" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">Ctrl K</kbd><button class="go" type="submit">${t.go}</button></form></section>
 <section id="tools" class="catalog" aria-label="${t.tools}">
 <h2 class="sec-h">${t.meet}</h2>
 <div class="chips" role="group" aria-label="${t.tools}">${chips}</div>
 <div class="bar"><span id="count" role="status" aria-live="polite">${list.length} ${t.many}</span><button class="favonly" id="favOnly" type="button" aria-pressed="false">${t.fav}</button></div>
-<div class="grid sitemap">${groups.map((g) => `<section class="sm-grp" data-grp="${g.k}" aria-labelledby="g-${g.k}"><h3 id="g-${g.k}" class="sm-h">${esc(t.cats[g.k] || g.k)}${HUBS[lang]?.[g.k] ? ` <a class="sm-all" href="${HUBS[lang][g.k]}">${t.seeAll}</a>` : ""}</h3><ul class="sm-list">${g.items.map((x) => card(x, t, num.get(x.slug))).join("")}</ul></section>`).join("")}</div>
+<div class="grid sitemap">${groups.map((g) => `<details class="sm-grp" data-grp="${g.k}"${g.k === "download" || lang === "id" ? " open" : ""}><summary><h3 id="g-${g.k}" class="sm-h">${esc(t.cats[g.k] || g.k)}${HUBS[lang]?.[g.k] ? ` <a class="sm-all" href="${HUBS[lang][g.k]}">${t.seeAll}</a>` : ""}</h3></summary><ul class="sm-list">${g.items.map((x) => card(x, t, num.get(x.slug))).join("")}</ul></details>`).join("")}</div>
 <div class="empty" id="empty" hidden><h2>${t.none}</h2><p id="emptyMsg">${t.noneSub}</p><button class="btn alt" id="reset" type="button">${t.clear}</button></div>
 </section>
 <section class="seo-copy about on" aria-labelledby="whyH"><h2 id="whyH">${S.h}</h2><p>${esc(S.intro)}</p>

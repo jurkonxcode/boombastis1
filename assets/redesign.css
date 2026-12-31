@@ -179,3 +179,23 @@ input[type=range].in{padding:0;border:0;background:none}
 @media(min-width:720px){.top-tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .dl-extra,.dl-hist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .dl-hist b{width:100%}
+
+/* Home v2: one left-aligned column */
+main.home .hero{text-align:left}
+main.home .hero h1,main.home .hero>p{margin-left:0;margin-right:0;max-width:none;text-align:left}
+.ig-go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:16px 0;padding:14px;border-radius:10px;background:#0645ad;color:#fff}
+.ig-go label{grid-column:1/-1;font-weight:700}
+.ig-go input{min-width:0;padding:12px;border:0;border-radius:6px;font:inherit;background:#fff;color:#111}
+.ig-go button{padding:12px 16px;border:2px solid #fff;border-radius:6px;font:inherit;font-weight:700;background:#fff;color:#0645ad;cursor:pointer}
+.ig-go :focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.top-tools a,.top-tools a:first-of-type{grid-column:auto;flex-direction:row;align-items:center;gap:10px;padding:12px;background:var(--card);border-color:var(--line);color:var(--text)}
+.top-tools a svg{flex:none}
+.top-tools b{font-size:.92rem}
+main.home .finder{margin:0;max-width:none}
+details.sm-grp>summary{display:flex;align-items:center;gap:8px;cursor:pointer}
+details.sm-grp>summary::before{content:"+";font-size:1.3rem;width:1ch}
+details.sm-grp[open]>summary::before{content:"−"}
+details.sm-grp>summary h3{flex:1;display:flex;justify-content:space-between;margin:10px 0}
+.dl-row .btn[type=submit]{background:#0645ad;border-color:#0645ad;color:#fff;font-weight:700}
+.ig-go label{color:#fff}
+main.home .hero .finder{margin:0;padding:0;width:100%}
