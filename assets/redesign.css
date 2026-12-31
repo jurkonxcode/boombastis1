@@ -266,3 +266,11 @@ main.home .hero .finder{margin:0;padding:0;width:100%}
 .sf .sf-cols a{display:inline-block;padding:7px 0;font-size:.85rem}
 .sf .sf-end{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:16px;margin-top:8px;padding-top:8px}
 .sf .sf-end>a{align-self:center;padding:6px 0}
+
+/* kalkulator ringkas */
+.calc{display:grid;gap:10px}.calc .fl{margin:0}.calc .in{width:100%;box-sizing:border-box}
+.calc .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;align-items:end}
+.calc [hidden]{display:none}
+.hasil{border:2px solid var(--lnk);border-radius:10px;padding:12px}
+.hasil strong{display:block;font-size:1.8rem;color:var(--lnk);line-height:1.3}
+.hasil p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:5px 0;border-top:1px solid var(--line);font-size:.92rem}
