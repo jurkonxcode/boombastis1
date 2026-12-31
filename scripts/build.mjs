@@ -499,6 +499,8 @@ var VERSION="v8-${hash}",CACHE="boombastis-"+VERSION,PRECACHE=${JSON.stringify(p
 self.addEventListener("install",function(e){e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(PRECACHE.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==CACHE&&n.indexOf("boombastis-")===0}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;var u=new URL(r.url);if(u.origin!==location.origin)return;
+// File bersidik jari (?v=hash) tidak pernah berubah: ambil dari cache dulu, tanpa menunggu jaringan.
+if(u.searchParams.has("v")){e.respondWith(caches.match(r).then(function(m){return m||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(CACHE).then(function(c){c.put(r,cp)})}return res})}));return}
 e.respondWith(fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(CACHE).then(function(c){c.put(r,cp)})}return res}).catch(function(){return caches.match(r,{ignoreSearch:true}).then(function(m){return m||caches.match("/404.html")})}))});
 `);
 console.log(`built ${urls.length} pages, sitemap, sw.js (v8-${hash})${exists("assets/vendor/qrcode.min.js") ? ", QR vendored" : ", QR uses cdnjs (see README)"}`);
