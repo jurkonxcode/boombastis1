@@ -131,7 +131,7 @@ select,input[type=text],input[type=password],input[type=number],textarea,.in{bor
 .related a b{display:inline;color:var(--lnk);text-decoration:underline;font-weight:400}
 .related a span{display:block;color:var(--text);font-size:.95rem}
 .related a:hover{border:0;background:none}
-/* Footer & logo GoWithDME: kecil, abu-abu, tanpa warna */
+/* Footer & logo DME Studio: kecil, abu-abu, tanpa warna */
 .studio-logo{filter:grayscale(1) contrast(.9);opacity:.75;height:14px}
 .foot{background:none}
 .foot-col a{color:var(--lnk)}
@@ -154,13 +154,13 @@ main,main.wide,main.home,.tool-layout{max-width:760px;width:100%;margin-left:aut
 .finder input{flex:1}
 .pop a{border:0;border-radius:0;padding:0;background:none}
 
-/* ===== Footer rapi di HP + logo GoWithDME jadi teks biasa ===== */
+/* ===== Footer rapi di HP + logo DME Studio jadi teks biasa ===== */
 .foot-in,.foot-col,.copy{max-width:100%;box-sizing:border-box}
 .foot-col a{white-space:normal;overflow-wrap:anywhere;text-align:center}
 .copy{padding:0 12px}
 .copy-note{max-width:100%;overflow-wrap:anywhere}
 .studio-logo{display:none}
-.copy-by::after{content:"GoWithDME";font-weight:700;color:var(--sub);margin-left:4px}
+.copy-by::after{content:"DME Studio";font-weight:700;color:var(--sub);margin-left:4px}
 html,body{overflow-x:hidden}
 
 /* Pratinjau latar kotak-kotak (PNG transparan) */

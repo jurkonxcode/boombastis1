@@ -1,7 +1,7 @@
 # Boombastis Brand Assets License
 
 Copyright (c) 2026 Boombastis (https://boombastis.gowithdme.com). All rights reserved.
-Contact: calvfinka@yahoo.com
+Contact: halo@dme.my.id
 
 ## Covered files
 
