@@ -2,7 +2,7 @@
 <section class="on" id="pdf" data-tool="compress">
 <h1>Compress PDF</h1><p class="sub">Reduce PDF file size without uploading it anywhere.</p>
 <ol class="stp"><li>Choose a PDF</li><li>Pick compression</li><li>Download</li></ol>
-<label class="drop" id="drop"><input id="file" type="file" accept="application/pdf,.pdf"><div style="font-size:2rem">📄</div><b>Tap or drop a PDF here</b><small>Best for scans and PDFs full of photos.</small></label>
+<label class="drop" id="drop"><input id="file" type="file" accept="application/pdf,.pdf"><svg class="drop-ic" viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><b>Tap or drop a PDF here</b><small>Best for scans and PDFs full of photos.</small></label>
 <p class="tt-msg" id="msg" role="status"></p>
 <div class="card" id="opts" hidden><p class="sz" id="info"></p><label>Method<select id="cm"><option value="img" selected>Smaller file (pages become images)</option><option value="lossless">Keep text (light clean-up only)</option></select></label><label id="lvw">Compression level<select id="lv"><option value="high">Light: sharp, a bit smaller</option><option value="med" selected>Balanced: good for email</option><option value="low">Strong: smallest file</option></select></label><small class="tip">Smaller file turns every page into a picture, so text can no longer be selected or searched. Choose Keep text if you need to copy text.</small></div>
 <div class="acts" id="act" hidden><button class="btn" id="go" type="button">Compress PDF</button></div>

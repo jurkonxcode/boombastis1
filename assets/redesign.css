@@ -360,3 +360,26 @@ html:has(.main-nav.open){overflow:hidden}
 .main-nav.open>*{flex:0 0 100%}
 .main-nav.open>a{flex:1 1 0;text-align:center;border-left:0}
 }
+
+/* Tahap 5: area upload, tombol utama, dan hasil di halaman alat. */
+.drop{border:2px dashed #9db4d8;border-radius:12px;background:#f5f8fd;padding:26px 14px}
+.drop:hover,.drop.on{border-color:#0645ad;background:#eaf1fc}
+.drop-ic{display:block;margin:0 auto 10px;width:40px;height:40px;color:#0645ad}
+.drop b{display:block;font-size:1.05rem}
+.drop small{margin-top:4px;color:var(--sub)}
+:is(#go,#gen,#zipb,#qd,#cetak,#fdl,a.btn[download],.item button.btn:not(.alt)):not(.alt){background:#0645ad;border-color:#0645ad;color:#fff;font-weight:700}
+:is(#go,#gen,#zipb,#qd,#cetak,#fdl,a.btn[download],.item button.btn:not(.alt)):not(.alt):hover{background:#05388f}
+#go{width:100%;min-height:48px}
+.btn:focus-visible,.drop:focus-within{outline:3px solid #0645ad;outline-offset:2px}
+.sum .n{font-size:1.5rem;font-weight:700;color:#146c2e}
+main.home .hero>p{margin-bottom:0}
+main.home .hero .finder{margin:14px 0 0}
+/* kartu file & ringkasan hasil: foto/nama di atas, tombol berjejer di bawah */
+.item:has(>.info){display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-radius:10px;padding:12px}
+.item>.info{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.item>.info .nm{font-weight:700}
+.item>.info .badge{white-space:nowrap;margin-top:4px}
+.item>.iacts{flex:1 1 100%;display:flex;flex-wrap:nowrap}
+.item>.iacts .btn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.sum{background:#eef7f0;border:1px solid #b7d9c2;border-radius:12px;color:#111}
+.acts #go{flex:1 1 100%}
