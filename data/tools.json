@@ -547,6 +547,17 @@
    "name": "Pembuat Invoice Online",
    "desc": "Tagihan pelanggan, total otomatis, simpan PDF.",
    "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"invoice\"><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"#2e7d32\"/><path transform=\"translate(3.6 3.6) scale(.7)\" d=\"M6 3h12v18H6zM9 8h6M9 12h6M13 17h2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+  },
+  {
+   "slug": "/id/pembuat-slip-gaji/",
+   "lang": "id",
+   "added": "2026-12-31",
+   "cats": [
+    "fin"
+   ],
+   "name": "Pembuat Slip Gaji Online",
+   "desc": "Slip gaji karyawan, total otomatis, simpan PDF.",
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"slip gaji\"><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"#2e7d32\"/><path transform=\"translate(3.6 3.6) scale(.7)\" d=\"M3 6h18v12H3zM12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6M6 12h.01M18 12h.01\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
   }
  ],
  "site": {

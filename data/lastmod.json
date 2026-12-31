@@ -1,278 +1,282 @@
 {
  "/": {
-  "h": "122b208c99",
+  "h": "b8267258fe",
   "d": "2026-12-31"
  },
  "/about/": {
-  "h": "6f1f5294b0",
+  "h": "7d36b56323",
   "d": "2026-12-31"
  },
  "/base64/": {
-  "h": "c635643de3",
+  "h": "e3c403a9c2",
   "d": "2026-12-31"
  },
  "/case-converter/": {
-  "h": "af0d4c0e8f",
+  "h": "c22c92b797",
   "d": "2026-12-31"
  },
  "/color-converter/": {
-  "h": "0507eb7cae",
+  "h": "611a1ea38b",
   "d": "2026-12-31"
  },
  "/contact/": {
-  "h": "c7a7c5f9c4",
+  "h": "c8cd2305c0",
   "d": "2026-12-31"
  },
  "/cps-test/": {
-  "h": "d5b8e1bfee",
+  "h": "1bd39b08dd",
   "d": "2026-12-31"
  },
  "/developer-tools/": {
-  "h": "7fdd7a55ca",
+  "h": "4318731666",
   "d": "2026-12-31"
  },
  "/diff-checker/": {
-  "h": "a63b02c537",
+  "h": "fd69c664e8",
   "d": "2026-12-31"
  },
  "/exif-remover/": {
-  "h": "6ce2d132ce",
+  "h": "ccc3c2abb4",
   "d": "2026-12-31"
  },
  "/hash-generator/": {
-  "h": "4de3cac73d",
+  "h": "2605896d80",
   "d": "2026-12-31"
  },
  "/id/": {
-  "h": "2adf9bd273",
+  "h": "000ab5841d",
   "d": "2026-12-31"
  },
  "/id/engagement-rate/": {
-  "h": "9f1d5f0f5a",
+  "h": "6dcb3b03e5",
   "d": "2026-12-31"
  },
  "/id/hitung-umur/": {
-  "h": "128403cfdc",
+  "h": "9deb622355",
   "d": "2026-12-31"
  },
  "/id/hitung-weton/": {
-  "h": "ef7711d3b4",
+  "h": "a105d4eded",
   "d": "2026-12-31"
  },
  "/id/json-csv/": {
-  "h": "7edb484b82",
+  "h": "c5c6071264",
   "d": "2026-12-31"
  },
  "/id/kalkulator-diskon/": {
-  "h": "673d1e1416",
+  "h": "70aa0ecab7",
   "d": "2026-12-31"
  },
  "/id/kalkulator-gaji-bersih/": {
-  "h": "d9ee174ecb",
+  "h": "63fefc792e",
   "d": "2026-12-31"
  },
  "/id/kalkulator-kpr/": {
-  "h": "16072bf900",
+  "h": "e397ac8f06",
   "d": "2026-12-31"
  },
  "/id/kalkulator-thr/": {
-  "h": "637457e366",
+  "h": "105be5a6ae",
   "d": "2026-12-31"
  },
  "/id/kompres-foto/": {
-  "h": "96af9bc829",
+  "h": "a7a8fabe2e",
   "d": "2026-12-31"
  },
  "/id/kontak/": {
-  "h": "3d339a9c1a",
+  "h": "1909cd9b33",
   "d": "2026-12-31"
  },
  "/id/pace-lari/": {
-  "h": "375da38c06",
+  "h": "cb9bd2a67e",
   "d": "2026-12-31"
  },
  "/id/pembuat-invoice/": {
-  "h": "ed9f10d8ea",
+  "h": "061038a33c",
   "d": "2026-12-31"
  },
  "/id/pembuat-kwitansi/": {
-  "h": "c451771af9",
+  "h": "e3986274a6",
+  "d": "2026-12-31"
+ },
+ "/id/pembuat-slip-gaji/": {
+  "h": "64abb2c483",
   "d": "2026-12-31"
  },
  "/id/peta-situs/": {
-  "h": "8e1590c724",
+  "h": "a7ba6aaf31",
   "d": "2026-12-31"
  },
  "/id/privasi/": {
-  "h": "73bd438362",
+  "h": "2c0f699f9c",
   "d": "2026-12-31"
  },
  "/id/tanda-tangan-transparan/": {
-  "h": "f18f53dcb5",
+  "h": "5f90b33115",
   "d": "2026-12-31"
  },
  "/id/tentang/": {
-  "h": "da3c6d61d0",
+  "h": "5443b8e96f",
   "d": "2026-12-31"
  },
  "/id/terbilang/": {
-  "h": "28794bce82",
+  "h": "96c7d763d2",
   "d": "2026-12-31"
  },
  "/id/tes-kecepatan-mengetik/": {
-  "h": "eb8b6df469",
+  "h": "3bfacf6150",
   "d": "2026-12-31"
  },
  "/id/tes-kepribadian/": {
-  "h": "4bc8b90080",
+  "h": "1092124e8d",
   "d": "2026-12-31"
  },
  "/image-compressor/": {
-  "h": "5f04c84603",
+  "h": "0c35b1fa4c",
   "d": "2026-12-31"
  },
  "/image-tools/": {
-  "h": "dd98138e73",
+  "h": "348b74b1a6",
   "d": "2026-12-31"
  },
  "/instagram-downloader/": {
-  "h": "34a935b6af",
+  "h": "dcf5e3d230",
   "d": "2026-12-31"
  },
  "/instagram-non-followers/": {
-  "h": "3402ed2af3",
+  "h": "04828a5534",
   "d": "2026-12-31"
  },
  "/ip-dns-checker/": {
-  "h": "2196ee3405",
+  "h": "47b401213f",
   "d": "2026-12-31"
  },
  "/jpg-to-pdf/": {
-  "h": "bcfb80d44a",
+  "h": "e21ce7c68c",
   "d": "2026-12-31"
  },
  "/json-formatter/": {
-  "h": "c8232e0744",
+  "h": "d5aa63dd81",
   "d": "2026-12-31"
  },
  "/lorem-ipsum-generator/": {
-  "h": "827dfc190b",
+  "h": "68e3dd3af1",
   "d": "2026-12-31"
  },
  "/password-generator/": {
-  "h": "631d7aaef5",
+  "h": "0eef940b63",
   "d": "2026-12-31"
  },
  "/password-strength-checker/": {
-  "h": "cd8c3344b4",
+  "h": "4be22c7e03",
   "d": "2026-12-31"
  },
  "/pdf-compress/": {
-  "h": "44f3c8625e",
+  "h": "b631871861",
   "d": "2026-12-31"
  },
  "/pdf-merge/": {
-  "h": "a6980623b6",
+  "h": "43cf5706e1",
   "d": "2026-12-31"
  },
  "/pdf-organizer/": {
-  "h": "9d364519c0",
+  "h": "58c2193fa4",
   "d": "2026-12-31"
  },
  "/pdf-page-numbers/": {
-  "h": "011ba94f80",
+  "h": "3ff854c7ff",
   "d": "2026-12-31"
  },
  "/pdf-sign/": {
-  "h": "31767b1aff",
+  "h": "3a5680b989",
   "d": "2026-12-31"
  },
  "/pdf-split/": {
-  "h": "9f9fa56e6a",
+  "h": "3d3bb2c7d9",
   "d": "2026-12-31"
  },
  "/pdf-to-jpg/": {
-  "h": "3cfeca634b",
+  "h": "a10854d00f",
   "d": "2026-12-31"
  },
  "/pdf-to-text/": {
-  "h": "8f0c603332",
+  "h": "3d1cb5fc62",
   "d": "2026-12-31"
  },
  "/pdf-tools/": {
-  "h": "2a24555368",
+  "h": "3a19cf2a95",
   "d": "2026-12-31"
  },
  "/pdf-watermark/": {
-  "h": "58e866eff1",
+  "h": "124df11117",
   "d": "2026-12-31"
  },
  "/privacy/": {
-  "h": "aa929ff6ef",
+  "h": "2171c6ccc0",
   "d": "2026-12-31"
  },
  "/qr-code-generator/": {
-  "h": "4c7ca08afd",
+  "h": "7307b371d9",
   "d": "2026-12-31"
  },
  "/reaction-time-test/": {
-  "h": "59f55bb76b",
+  "h": "03fae45f76",
   "d": "2026-12-31"
  },
  "/regex-tester/": {
-  "h": "7938ebebd6",
+  "h": "e7e19bf0c2",
   "d": "2026-12-31"
  },
  "/security-tools/": {
-  "h": "36e7ebb7d5",
+  "h": "baaab219e0",
   "d": "2026-12-31"
  },
  "/sitemap/": {
-  "h": "d8a8832911",
+  "h": "69cdef8fa4",
   "d": "2026-12-31"
  },
  "/temp-mail/": {
-  "h": "05451ff92e",
+  "h": "df31daeee9",
   "d": "2026-12-31"
  },
  "/text-tools/": {
-  "h": "85b9c27b4a",
+  "h": "3809e8a295",
   "d": "2026-12-31"
  },
  "/timestamp-converter/": {
-  "h": "b35910c2d9",
+  "h": "9816821b0e",
   "d": "2026-12-31"
  },
  "/twitter-downloader/": {
-  "h": "3561f3e0d3",
+  "h": "14a7d36df1",
   "d": "2026-12-31"
  },
  "/typing-test/": {
-  "h": "5678b425c4",
+  "h": "85f6813666",
   "d": "2026-12-31"
  },
  "/unit-converter/": {
-  "h": "aad3c3e1ba",
+  "h": "1ef1f2638b",
   "d": "2026-12-31"
  },
  "/url-encoder/": {
-  "h": "7faf119a01",
+  "h": "10c99e8c7c",
   "d": "2026-12-31"
  },
  "/user-agent-checker/": {
-  "h": "6936573243",
+  "h": "11d9228304",
   "d": "2026-12-31"
  },
  "/uuid-generator/": {
-  "h": "ee274a6748",
+  "h": "5000bac5f9",
   "d": "2026-12-31"
  },
  "/word-counter/": {
-  "h": "1d1f001f44",
+  "h": "3fc25020a2",
   "d": "2026-12-31"
  },
  "/youtube-downloader/": {
-  "h": "636802cce2",
+  "h": "9cf457b5d6",
   "d": "2026-12-31"
  }
 }
