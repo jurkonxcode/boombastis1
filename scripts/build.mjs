@@ -142,7 +142,7 @@ function header(p) {
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="top-in">
 <a class="brand" href="${home}"><img src="/brand/logo-mark.svg" alt="" width="32" height="32"><span>Boom<b>bastis</b></span></a>
-<nav class="main-nav" id="mainNav" aria-label="${t.main}"><a href="${home}#tools">${t.tools}</a><a href="${LEGAL[p.lang][0]}">${t.about}</a><a href="${other}" hreflang="${p.lang === "id" ? "en" : "id"}" lang="${p.lang === "id" ? "en" : "id"}" class="lang">${t.switchTo}</a></nav>
+<nav class="main-nav" id="mainNav" aria-label="${t.main}"><span class="nav-quick"><b>${p.lang === "id" ? "Paling sering dipakai" : "Most used"}</b>${[["/instagram-downloader/", "Instagram Downloader"], ["/twitter-downloader/", "Twitter (X) Downloader"], ["/id/kompres-foto/", "Kompres Foto"], ["/pdf-merge/", "Merge PDF"]].map(([u, n]) => `<a href="${u}">${n}</a>`).join("")}</span><a href="${home}#tools">${t.tools}</a><a href="${LEGAL[p.lang][0]}">${t.about}</a><a href="${other}" hreflang="${p.lang === "id" ? "en" : "id"}" lang="${p.lang === "id" ? "en" : "id"}" class="lang">${t.switchTo}</a></nav>
 <div class="top-act">
 
 <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="${t.menu}" aria-expanded="false" aria-controls="mainNav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
