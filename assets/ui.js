@@ -8,7 +8,7 @@ function set(m){try{if(m==="system")localStorage.removeItem(K);else localStorage
 if(m==="system")R.removeAttribute("data-theme");else R.setAttribute("data-theme",m);paint(m)}
 if(tb){paint(get());tb.addEventListener("click",function(){set(O[(O.indexOf(get())+1)%3])})}
 function close(){nav.classList.remove("open");mb.setAttribute("aria-expanded","false")}
-if(mb&&nav){[].forEach.call(nav.querySelectorAll("a"),function(a){if(a.pathname===location.pathname&&!a.hash)a.setAttribute("aria-current","page")});
+if(mb&&nav){[].forEach.call(nav.querySelectorAll("a"),function(a){if(a.pathname===location.pathname&&!a.hash&&!a.search)a.setAttribute("aria-current","page")});
 document.addEventListener("click",function(e){if(nav.classList.contains("open")&&!nav.contains(e.target)&&!mb.contains(e.target))close()});
 mb.addEventListener("click",function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
 nav.addEventListener("click",function(e){if(e.target.closest("a"))close()});

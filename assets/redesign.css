@@ -338,3 +338,25 @@ body.searching main.home .sm-ic{grid-row:auto}
 .sf a,.sf .sf-dme{color:#8ab4f8}
 .sf .sf-all{background:#0645ad;color:#fff}
 .nf-code{color:#0645ad}
+
+/* Tahap 4: menu hamburger berisi pencarian, alat populer, dan kategori. */
+.nav-find,.nav-cats{display:none}
+@media(max-width:719px){
+.nav-find{display:flex;gap:8px;margin:4px 0 12px}
+.nav-find input{flex:1;min-width:0;min-height:44px;padding:8px 12px;border:1px solid #767676;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:var(--text)}
+.nav-find button{min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:#0645ad;color:#fff;font:700 .92rem Arial,sans-serif;cursor:pointer}
+.nav-cats{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.nav-cats b{grid-column:1/-1;font-size:.9rem}
+.main-nav .nav-cats a{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 6px;border-radius:8px;color:var(--text);text-decoration:none;font-size:.9rem;line-height:1.25}
+.nav-cats svg{flex:0 0 20px;width:20px;height:20px;color:#0645ad}
+.main-nav.open{flex-wrap:nowrap;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overscroll-behavior:contain;z-index:2}
+.main-nav.open>*{flex:0 0 auto}
+.main-nav.open>a{min-height:44px;padding:10px 6px}
+.top:has(.main-nav.open)::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:rgba(0,0,0,.4)}
+html:has(.main-nav.open){overflow:hidden}
+}
+@media(max-width:719px){
+.main-nav.open{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
+.main-nav.open>*{flex:0 0 100%}
+.main-nav.open>a{flex:1 1 0;text-align:center;border-left:0}
+}

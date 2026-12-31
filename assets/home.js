@@ -24,6 +24,9 @@ document.getElementById("reset").addEventListener("click",function(){S={cat:"all
 F.addEventListener("submit",function(e){e.preventDefault();document.getElementById("tools").scrollIntoView()});
 document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();q.focus()}});
 var p=new URLSearchParams(location.search).get("q");if(p){q.value=p;S.q=p}render();
+/* dari menu: ?open=<kategori> membuka kotak kategorinya */
+var o=new URLSearchParams(location.search).get("open"),og=o&&[].slice.call(document.querySelectorAll(".sm-grp")).filter(function(g){return g.dataset.grp===o})[0];
+if(og){og.open=true;og.scrollIntoView();try{history.replaceState(null,"",location.pathname)}catch(e){}}
 /* clean URL: no #tools in the address bar */
 function clean(){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 if(location.hash==="#tools")clean();

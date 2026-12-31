@@ -142,7 +142,7 @@ function header(p) {
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="top-in">
 <a class="brand" href="${home}"><img src="/brand/logo-mark.svg" alt="" width="32" height="32"><span>Boom<b>bastis</b></span></a>
-<nav class="main-nav" id="mainNav" aria-label="${t.main}"><span class="nav-quick"><b>${HOME_SEO[p.lang].pop}</b>${HOME_SEO[p.lang].popList.map((u) => data.tools.find((x) => x.slug === u)).filter(Boolean).map((x) => `<a href="${x.slug}">${icon(x)}<span>${esc(x.name)}</span></a>`).join("")}</span><a href="${home}#tools">${t.tools}</a><a href="${LEGAL[p.lang][0]}">${t.about}</a><a href="${other}" hreflang="${p.lang === "id" ? "en" : "id"}" lang="${p.lang === "id" ? "en" : "id"}" class="lang">${t.switchTo}</a></nav>
+<nav class="main-nav" id="mainNav" aria-label="${t.main}"><form class="nav-find" action="${home}" method="get" role="search"><input type="search" name="q" required aria-label="${p.lang === "id" ? "Cari alat" : "Search tools"}" placeholder="${p.lang === "id" ? "Cari alat..." : "Search tools..."}" autocomplete="off" enterkeyhint="search"><button type="submit">${p.lang === "id" ? "Cari" : "Search"}</button></form><span class="nav-quick"><b>${HOME_SEO[p.lang].pop}</b>${HOME_SEO[p.lang].popList.map((u) => data.tools.find((x) => x.slug === u)).filter(Boolean).map((x) => `<a href="${x.slug}">${icon(x)}<span>${esc(x.name)}</span></a>`).join("")}</span>${menuCats(p.lang)}<a href="${home}#tools">${t.tools}</a><a href="${LEGAL[p.lang][0]}">${t.about}</a><a href="${other}" hreflang="${p.lang === "id" ? "en" : "id"}" lang="${p.lang === "id" ? "en" : "id"}" class="lang">${t.switchTo}</a></nav>
 <div class="top-act">
 
 <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="${t.menu}" aria-expanded="false" aria-controls="mainNav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -273,6 +273,13 @@ const CAT_PATHS = {
 CAT_PATHS.dev = CAT_PATHS.text;
 CAT_PATHS.util = CAT_PATHS.utility;
 const catIcon = (k) => `<svg class="sm-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAT_PATHS[k] || CAT_PATHS.utility}</svg>`;
+// Categories in the mobile menu, grouped the same way as the home page.
+function menuCats(lang) {
+  const id = lang === "id", t = T[lang], home = id ? "/id/" : "/";
+  const keys = id ? Object.keys(t.cats) : ["pdf", "image", "download", "text", "security", "network", "utility", "id"];
+  const used = keys.filter((k) => data.tools.some((x) => (id ? x.lang === "id" && x.cats[0] === k : (x.lang === "id" ? "id" : x.cats[0]) === k)));
+  return `<span class="nav-cats"><b>${id ? "Kategori" : "Categories"}</b>${used.map((k) => `<a href="${k === "id" && !id ? "/id/" : `${home}?open=${k}`}">${catIcon(k)}<span>${esc(t.cats[k])}</span></a>`).join("")}</span>`;
+}
 const HOME_RANK = { pdf: 0, image: 1, download: 1.5, security: 2, text: 3, network: 4, utility: 5 };
 
 function baru(lang) {
