@@ -1,282 +1,290 @@
 {
  "/": {
-  "h": "b8267258fe",
+  "h": "99a6f35466",
   "d": "2026-12-31"
  },
  "/about/": {
-  "h": "7d36b56323",
+  "h": "3d6d90b8fd",
   "d": "2026-12-31"
  },
  "/base64/": {
-  "h": "e3c403a9c2",
+  "h": "6778b55746",
   "d": "2026-12-31"
  },
  "/case-converter/": {
-  "h": "c22c92b797",
+  "h": "f5ab6afbdd",
   "d": "2026-12-31"
  },
  "/color-converter/": {
-  "h": "611a1ea38b",
+  "h": "0a3ab96765",
   "d": "2026-12-31"
  },
  "/contact/": {
-  "h": "c8cd2305c0",
+  "h": "ad44f7b942",
   "d": "2026-12-31"
  },
  "/cps-test/": {
-  "h": "1bd39b08dd",
+  "h": "56594d89b9",
   "d": "2026-12-31"
  },
  "/developer-tools/": {
-  "h": "4318731666",
+  "h": "e4a4094400",
   "d": "2026-12-31"
  },
  "/diff-checker/": {
-  "h": "fd69c664e8",
+  "h": "7eb21a3716",
   "d": "2026-12-31"
  },
  "/exif-remover/": {
-  "h": "ccc3c2abb4",
+  "h": "a0c05753ec",
   "d": "2026-12-31"
  },
  "/hash-generator/": {
-  "h": "2605896d80",
+  "h": "c906c9f6e4",
   "d": "2026-12-31"
  },
  "/id/": {
-  "h": "000ab5841d",
+  "h": "5cf9392b20",
   "d": "2026-12-31"
  },
  "/id/engagement-rate/": {
-  "h": "6dcb3b03e5",
+  "h": "074b985005",
+  "d": "2026-12-31"
+ },
+ "/id/heic-ke-jpg/": {
+  "h": "2dfbf33ccb",
   "d": "2026-12-31"
  },
  "/id/hitung-umur/": {
-  "h": "9deb622355",
+  "h": "3b2a5e3b9f",
   "d": "2026-12-31"
  },
  "/id/hitung-weton/": {
-  "h": "a105d4eded",
+  "h": "1314d92b31",
   "d": "2026-12-31"
  },
  "/id/json-csv/": {
-  "h": "c5c6071264",
+  "h": "6b429aaab8",
   "d": "2026-12-31"
  },
  "/id/kalkulator-diskon/": {
-  "h": "70aa0ecab7",
+  "h": "cf90846e1e",
   "d": "2026-12-31"
  },
  "/id/kalkulator-gaji-bersih/": {
-  "h": "63fefc792e",
+  "h": "d34618019d",
   "d": "2026-12-31"
  },
  "/id/kalkulator-kpr/": {
-  "h": "e397ac8f06",
+  "h": "4421d33c32",
   "d": "2026-12-31"
  },
  "/id/kalkulator-thr/": {
-  "h": "105be5a6ae",
+  "h": "048135b4ec",
   "d": "2026-12-31"
  },
  "/id/kompres-foto/": {
-  "h": "a7a8fabe2e",
+  "h": "d197cb040f",
   "d": "2026-12-31"
  },
  "/id/kontak/": {
-  "h": "1909cd9b33",
+  "h": "16451ef5d4",
   "d": "2026-12-31"
  },
  "/id/pace-lari/": {
-  "h": "cb9bd2a67e",
+  "h": "c7d133dad5",
   "d": "2026-12-31"
  },
  "/id/pembuat-invoice/": {
-  "h": "061038a33c",
+  "h": "d3d76e5482",
   "d": "2026-12-31"
  },
  "/id/pembuat-kwitansi/": {
-  "h": "e3986274a6",
+  "h": "5b2716edbe",
   "d": "2026-12-31"
  },
  "/id/pembuat-slip-gaji/": {
-  "h": "64abb2c483",
+  "h": "d5077d0b33",
   "d": "2026-12-31"
  },
  "/id/peta-situs/": {
-  "h": "a7ba6aaf31",
+  "h": "aeb9693f42",
+  "d": "2026-12-31"
+ },
+ "/id/potong-gambar/": {
+  "h": "de3b880800",
   "d": "2026-12-31"
  },
  "/id/privasi/": {
-  "h": "2c0f699f9c",
+  "h": "74db49b775",
   "d": "2026-12-31"
  },
  "/id/tanda-tangan-transparan/": {
-  "h": "5f90b33115",
+  "h": "9441462ee9",
   "d": "2026-12-31"
  },
  "/id/tentang/": {
-  "h": "5443b8e96f",
+  "h": "5a11cc175f",
   "d": "2026-12-31"
  },
  "/id/terbilang/": {
-  "h": "96c7d763d2",
+  "h": "878637e5ac",
   "d": "2026-12-31"
  },
  "/id/tes-kecepatan-mengetik/": {
-  "h": "3bfacf6150",
+  "h": "1963a22b80",
   "d": "2026-12-31"
  },
  "/id/tes-kepribadian/": {
-  "h": "1092124e8d",
+  "h": "00ee533600",
   "d": "2026-12-31"
  },
  "/image-compressor/": {
-  "h": "0c35b1fa4c",
+  "h": "7cf951ac10",
   "d": "2026-12-31"
  },
  "/image-tools/": {
-  "h": "348b74b1a6",
+  "h": "d0893ac210",
   "d": "2026-12-31"
  },
  "/instagram-downloader/": {
-  "h": "dcf5e3d230",
+  "h": "8d8177edf4",
   "d": "2026-12-31"
  },
  "/instagram-non-followers/": {
-  "h": "04828a5534",
+  "h": "bdb22b9e74",
   "d": "2026-12-31"
  },
  "/ip-dns-checker/": {
-  "h": "47b401213f",
+  "h": "4b2a211725",
   "d": "2026-12-31"
  },
  "/jpg-to-pdf/": {
-  "h": "e21ce7c68c",
+  "h": "c15deed065",
   "d": "2026-12-31"
  },
  "/json-formatter/": {
-  "h": "d5aa63dd81",
+  "h": "23aea7b02d",
   "d": "2026-12-31"
  },
  "/lorem-ipsum-generator/": {
-  "h": "68e3dd3af1",
+  "h": "10979292b9",
   "d": "2026-12-31"
  },
  "/password-generator/": {
-  "h": "0eef940b63",
+  "h": "5587c7a62d",
   "d": "2026-12-31"
  },
  "/password-strength-checker/": {
-  "h": "4be22c7e03",
+  "h": "643f110ef9",
   "d": "2026-12-31"
  },
  "/pdf-compress/": {
-  "h": "b631871861",
+  "h": "ce07d25e21",
   "d": "2026-12-31"
  },
  "/pdf-merge/": {
-  "h": "43cf5706e1",
+  "h": "11ec3a6cd1",
   "d": "2026-12-31"
  },
  "/pdf-organizer/": {
-  "h": "58c2193fa4",
+  "h": "65c56505c0",
   "d": "2026-12-31"
  },
  "/pdf-page-numbers/": {
-  "h": "3ff854c7ff",
+  "h": "c11a83f992",
   "d": "2026-12-31"
  },
  "/pdf-sign/": {
-  "h": "3a5680b989",
+  "h": "82e4105282",
   "d": "2026-12-31"
  },
  "/pdf-split/": {
-  "h": "3d3bb2c7d9",
+  "h": "a8eff14fa9",
   "d": "2026-12-31"
  },
  "/pdf-to-jpg/": {
-  "h": "a10854d00f",
+  "h": "bf541c517a",
   "d": "2026-12-31"
  },
  "/pdf-to-text/": {
-  "h": "3d1cb5fc62",
+  "h": "37e5f2581a",
   "d": "2026-12-31"
  },
  "/pdf-tools/": {
-  "h": "3a19cf2a95",
+  "h": "838bd55b57",
   "d": "2026-12-31"
  },
  "/pdf-watermark/": {
-  "h": "124df11117",
+  "h": "e5d39fb622",
   "d": "2026-12-31"
  },
  "/privacy/": {
-  "h": "2171c6ccc0",
+  "h": "8ce002125a",
   "d": "2026-12-31"
  },
  "/qr-code-generator/": {
-  "h": "7307b371d9",
+  "h": "485a2d529d",
   "d": "2026-12-31"
  },
  "/reaction-time-test/": {
-  "h": "03fae45f76",
+  "h": "3ea749164a",
   "d": "2026-12-31"
  },
  "/regex-tester/": {
-  "h": "e7e19bf0c2",
+  "h": "f0d7afa33d",
   "d": "2026-12-31"
  },
  "/security-tools/": {
-  "h": "baaab219e0",
+  "h": "41159cda43",
   "d": "2026-12-31"
  },
  "/sitemap/": {
-  "h": "69cdef8fa4",
+  "h": "7588baed37",
   "d": "2026-12-31"
  },
  "/temp-mail/": {
-  "h": "df31daeee9",
+  "h": "69a3facb41",
   "d": "2026-12-31"
  },
  "/text-tools/": {
-  "h": "3809e8a295",
+  "h": "cbd614b644",
   "d": "2026-12-31"
  },
  "/timestamp-converter/": {
-  "h": "9816821b0e",
+  "h": "3d514206da",
   "d": "2026-12-31"
  },
  "/twitter-downloader/": {
-  "h": "14a7d36df1",
+  "h": "51d9b8d776",
   "d": "2026-12-31"
  },
  "/typing-test/": {
-  "h": "85f6813666",
+  "h": "14d09544b4",
   "d": "2026-12-31"
  },
  "/unit-converter/": {
-  "h": "1ef1f2638b",
+  "h": "62bdba8ae8",
   "d": "2026-12-31"
  },
  "/url-encoder/": {
-  "h": "10c99e8c7c",
+  "h": "34d013e845",
   "d": "2026-12-31"
  },
  "/user-agent-checker/": {
-  "h": "11d9228304",
+  "h": "3a8d5a1875",
   "d": "2026-12-31"
  },
  "/uuid-generator/": {
-  "h": "5000bac5f9",
+  "h": "4b1b6617e1",
   "d": "2026-12-31"
  },
  "/word-counter/": {
-  "h": "3fc25020a2",
+  "h": "2716c1411b",
   "d": "2026-12-31"
  },
  "/youtube-downloader/": {
-  "h": "9cf457b5d6",
+  "h": "e044625bfc",
   "d": "2026-12-31"
  }
 }

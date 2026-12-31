@@ -222,6 +222,28 @@
    "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"kompres-foto\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\" fill=\"currentColor\" fill-opacity=\".16\"/><circle cx=\"9\" cy=\"9.800\" r=\"1.500\"/><path d=\"m4 17 4.500-4 3 2.500M15.500 10.500v6m0 0-2-2M15.500 16.500l2-2\"/></svg>"
   },
   {
+   "slug": "/id/potong-gambar/",
+   "lang": "id",
+   "cats": [
+    "image"
+   ],
+   "name": "Potong Gambar",
+   "desc": "Crop dan putar foto, rasio 1:1 sampai 9:16.",
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"potong-gambar\"><path d=\"M7 3v14h14M3 7h14v14\"/></svg>",
+   "added": "2026-12-31"
+  },
+  {
+   "slug": "/id/heic-ke-jpg/",
+   "lang": "id",
+   "cats": [
+    "image"
+   ],
+   "name": "HEIC ke JPG",
+   "desc": "Ubah foto iPhone jadi JPG, bisa banyak sekaligus.",
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"heic-ke-jpg\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M7 12h10m-3-3 3 3-3 3\"/></svg>",
+   "added": "2026-12-31"
+  },
+  {
    "slug": "/id/json-csv/",
    "lang": "id",
    "cats": [

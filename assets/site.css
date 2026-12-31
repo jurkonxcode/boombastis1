@@ -406,3 +406,14 @@ mark.rx{background:rgba(255,159,10,.45);color:inherit;border-radius:3px;padding:
 .dl-item.dl-audio,.dl-item.dl-image{background:var(--text);color:var(--bg)}
 .dl-note{font-size:.84rem;color:var(--sub);margin:0}
 @media(max-width:520px){.dl-row .btn{flex:1 1 100%}.dl-meta img{width:72px;height:72px}}
+
+/* Potong Gambar + HEIC ke JPG */
+#pstage{position:relative;margin:12px auto;overflow:hidden;touch-action:none;user-select:none}
+#pcv{display:block;width:100%;height:auto}
+#pbox{position:absolute;box-sizing:border-box;border:2px solid #fff;outline:1px solid #000;box-shadow:0 0 0 9999px rgba(0,0,0,.55);cursor:move;touch-action:none}
+#pbox i{position:absolute;width:44px;height:44px;touch-action:none}
+#pbox i::after{content:"";position:absolute;inset:12px;background:#fff;border:2px solid #000;border-radius:50%}
+#pbox [data-h=nw]{left:-22px;top:-22px;cursor:nwse-resize}#pbox [data-h=ne]{right:-22px;top:-22px;cursor:nesw-resize}
+#pbox [data-h=sw]{left:-22px;bottom:-22px;cursor:nesw-resize}#pbox [data-h=se]{right:-22px;bottom:-22px;cursor:nwse-resize}
+#hlist{list-style:none;padding:0}
+#hlist li{display:grid;gap:6px;padding:12px 0;border-top:1px solid rgba(128,128,128,.3);overflow-wrap:anywhere}

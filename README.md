@@ -88,6 +88,8 @@ Indonesian-language pages with their own hub at `/id/`, grouped by category. Log
 | Kalkulator Pace Lari | `/id/pace-lari/` | Olahraga |
 | Hitung Umur dan Selisih Tanggal (plus weton) | `/id/hitung-umur/` | Tanggal & Waktu |
 | Kompres Foto ke Ukuran KB | `/id/kompres-foto/` | Gambar |
+| Potong Gambar | `/id/potong-gambar/` | Gambar |
+| HEIC ke JPG (libheif, vendored) | `/id/heic-ke-jpg/` | Gambar |
 | Konverter JSON ke CSV / CSV ke JSON | `/id/json-csv/` | Developer & Data |
 | Kalkulator Gaji Bersih (BPJS + PPh 21 TER) | `/id/kalkulator-gaji-bersih/` | Keuangan |
 | Hitung Weton dan Weton Jodoh | `/id/hitung-weton/` | Tanggal & Waktu |
