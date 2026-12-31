@@ -212,3 +212,34 @@ main.home .hero .finder{margin:0;padding:0;width:100%}
 .main-nav.open{max-height:calc(100vh - 70px);overflow-y:auto}
 .menu-btn[aria-expanded="true"] path{d:path("M6 6l12 12M18 6L6 18")}
 }
+
+/* Footer + peta situs */
+.hero h1 span{font-size:inherit;display:inline}
+.sf{margin-top:40px;border-top:3px solid var(--lnk);background:var(--card);text-align:left}
+.sf-in{max-width:760px;margin:0 auto;padding:24px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.sf a{color:var(--lnk);text-decoration:none}.sf a:hover,.sf a:focus-visible{text-decoration:underline}
+.sf-brand>a{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.15rem;color:var(--text)}
+.sf-brand p{margin:8px 0 16px;color:var(--sub);font-size:.9rem}
+.sf .sf-all{display:block;padding:12px;text-align:center;font-weight:700;background:var(--lnk);color:#fff;border-radius:8px}
+.sf-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.sf-cols h2{font-size:.95rem;margin:0 0 4px}
+.sf-cols a{display:block;padding:9px 0;font-size:.92rem;line-height:1.35}
+.sf-end{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--sub);font-size:.85rem;display:flex;flex-direction:column;gap:6px}
+.sf-end .studio-logo{height:18px;width:auto;vertical-align:middle}
+.sf-end>a{align-self:flex-start;padding:8px 0}
+.map{max-width:900px;margin:0 auto;padding:8px 0}
+.map-jump{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.map-jump a{padding:9px 12px;border:1px solid var(--line);border-radius:999px;color:var(--lnk);text-decoration:none;font-size:.9rem}
+.map section{scroll-margin-top:72px;margin-top:28px}
+.map h2{font-size:1.15rem;border-bottom:2px solid var(--text);padding-bottom:6px;margin:0}
+.map ul{list-style:none;margin:0;padding:0;display:grid;gap:0 24px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.map li{border-bottom:1px solid var(--line)}
+.map li a{display:flex;gap:12px;padding:12px 0;color:var(--text);text-decoration:none}
+.map li svg{flex:0 0 24px;width:24px;height:24px;color:var(--lnk)}
+.map li b{display:block;color:var(--lnk);font-size:.95rem}
+.map li small{display:block;color:var(--sub);line-height:1.4}
+.map section{display:block}
+.sf .sf-all{width:100%;box-sizing:border-box;margin:0}
+.sf-cols{justify-content:stretch;justify-items:start}
+.sf-cols nav{display:block;position:static;margin:0;padding:0;text-align:left}
+.sf-cols nav{width:100%}

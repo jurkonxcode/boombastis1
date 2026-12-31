@@ -53,7 +53,7 @@ const ver = (p) => crypto.createHash("md5").update(fs.readFileSync(path.join(ROO
 const asset = (p) => `/${p}?v=${ver(p)}`;
 
 // Pairs that are true translations of each other (the only ones that get hreflang).
-const PAIRS = { "/": "/id/", "/about/": "/id/tentang/", "/privacy/": "/id/privasi/", "/contact/": "/id/kontak/", "/typing-test/": "/id/tes-kecepatan-mengetik/" };
+const PAIRS = { "/": "/id/", "/about/": "/id/tentang/", "/privacy/": "/id/privasi/", "/contact/": "/id/kontak/", "/sitemap/": "/id/peta-situs/", "/typing-test/": "/id/tes-kecepatan-mengetik/" };
 const ALT = {};
 for (const [a, b] of Object.entries(PAIRS)) { ALT[a] = { en: a, id: b }; ALT[b] = { en: a, id: b }; }
 
@@ -149,17 +149,41 @@ function header(p) {
 </div></div></header>`;
 }
 
+const MAP = { en: "/sitemap/", id: "/id/peta-situs/" };
+const FOOT = {
+  en: { pitch: "Free tools that run in your browser. Your files and passwords are not uploaded by the file tools.", a: "Categories", b: "Site", map: "Sitemap", all: "Browse all " + "{n}" + " tools", up: "Back to top",
+    list: [["/pdf-tools/","PDF tools"],["/image-tools/","Image tools"],["/developer-tools/","Developer tools"],["/text-tools/","Text tools"],["/security-tools/","Password & privacy"]] },
+  id: { pitch: "Alat gratis yang berjalan di browser. File dan kata sandi tidak diunggah oleh alat pengolah file.", a: "Alat populer", b: "Situs", map: "Peta situs", all: "Lihat semua {n} alat", up: "Kembali ke atas",
+    list: [["/id/kalkulator-gaji-bersih/","Gaji bersih"],["/id/kompres-foto/","Kompres foto"],["/id/kalkulator-thr/","Kalkulator THR"],["/id/hitung-weton/","Hitung weton"],["/id/pembuat-kwitansi/","Pembuat kwitansi"]] },
+};
 function footer(p) {
-  const t = T[p.lang], L = LEGAL[p.lang];
-  const link = (x) => `<a href="${x.slug}">${esc(x.name)}</a>`;
-  const mine = data.tools.filter((x) => x.lang === p.lang);
-  const otherTools = data.tools.filter((x) => x.lang !== p.lang);
-  return `<footer class="foot"><div class="foot-in">
-<div class="foot-col"><b>${t.footTools}</b>${mine.map(link).join("")}</div>
-${p.lang === "en" ? `<div class="foot-col"><b>Categories</b>${[["/pdf-tools/","PDF Tools"],["/image-tools/","Image Tools"],["/developer-tools/","Developer Tools"],["/text-tools/","Text Tools"],["/security-tools/","Password & Privacy"]].map(([u,n]) => `<a href="${u}">${n}</a>`).join("")}</div>` : ""}
-<div class="foot-col"><b>${t.footId}</b>${otherTools.map(link).join("")}</div>
-<div class="foot-col"><b>${t.footCo}</b>${t.legal.map((n, i) => `<a href="${L[i]}">${n}</a>`).join("")}</div>
-</div><p class="copy">${t.copy}</p></footer>`;
+  const t = T[p.lang], F = FOOT[p.lang], L = LEGAL[p.lang], alts = ALT[p.url];
+  const other = alts ? alts[p.lang === "id" ? "en" : "id"] : p.lang === "id" ? "/" : "/id/";
+  const col = (h, items) => `<nav aria-label="${h}"><h2>${h}</h2>${items.map(([u, n]) => `<a href="${u}">${esc(n)}</a>`).join("")}</nav>`;
+  return `<footer class="sf"><div class="sf-in">
+<div class="sf-brand"><a href="${p.lang === "id" ? "/id/" : "/"}"><img src="/brand/logo-mark.svg" alt="" width="28" height="28">Boombastis</a><p>${F.pitch}</p></div>
+<a class="sf-all" href="${MAP[p.lang]}">${F.all.replace("{n}", data.tools.length)}</a>
+<div class="sf-cols">${col(F.a, F.list)}${col(F.b, [...t.legal.map((n, i) => [L[i], n]), [MAP[p.lang], F.map], [other, t.switchTo]])}</div>
+<div class="sf-end">${t.copy}<a href="#main">${F.up}</a></div></div></footer>`;
+}
+
+function sitemapPage(lang) {
+  const t = T[lang], id = lang === "id";
+  const groups = new Map();
+  for (const x of data.tools) {
+    const k = x.lang !== lang ? (id ? "Alat berbahasa Inggris" : "Bahasa Indonesia") : t.cats[x.cats[0]] || (id ? "Lainnya" : "More");
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(x);
+  }
+  const last = id ? "Alat berbahasa Inggris" : "Bahasa Indonesia";
+  const list = [...groups].sort((a, b) => (a[0] === last) - (b[0] === last) || b[1].length - a[1].length);
+  const title = id ? "Peta Situs" : "Sitemap";
+  const desc = id ? `Daftar lengkap ${data.tools.length} alat online gratis Boombastis, disusun per kategori.` : `All ${data.tools.length} free Boombastis online tools, listed by category.`;
+  const body = `<div class="map"><h1>${title}</h1><p>${desc}</p>
+<nav class="map-jump" aria-label="${title}">${list.map(([k, v], i) => `<a href="#k${i}">${esc(k)} <small>${v.length}</small></a>`).join("")}</nav>
+${list.map(([k, v], i) => `<section id="k${i}"><h2>${esc(k)}</h2><ul>${v.map((x) => `<li><a href="${x.slug}">${icon(x)}<span><b>${esc(x.name)}</b><small>${esc(x.desc)}</small></span></a></li>`).join("")}</ul></section>`).join("\n")}</div>`;
+  const m = { url: MAP[lang], lang, title: `${title} | Boombastis`, description: desc, og: "/og.png", scripts: [], ld: [JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: title, url: ORIGIN + MAP[lang], inLanguage: lang })] };
+  emit(m, page(m, body, { wide: true }));
 }
 
 function scripts(p, extra = []) {
@@ -332,6 +356,8 @@ for (const f of walk("src/pages")) {
   } else body = `<div class="prose">\n${body}\n</div>`;
   emit(p, page(p, body, { wide: isTool }));
 }
+
+sitemapPage("en"); sitemapPage("id");
 
 // ---------- 404 page: same header/footer/theme as the site, with search and popular tools (noindex, not in sitemap) ----------
 {
