@@ -25,17 +25,31 @@ async function fromX(u: string) {
   return String(user.avatar_url).replace(/_(normal|bigger|mini|200x200|400x400)(\.\w+)$/, "$2");
 }
 async function fromIg(u: string) {
+  const seen: string[] = []; // status per strategy, for the log table
+  const get = async (tag: string, url: string, headers: Record<string, string>) => {
+    try {
+      const r = await fetch(url, { headers, signal: tmo() });
+      seen.push(tag + r.status);
+      return r.ok ? await r.text() : "";
+    } catch {
+      seen.push(tag + "err");
+      return "";
+    }
+  };
+  const clean = (s: string) => s.replace(/\\+u0026/g, "&").replace(/\\+\//g, "/").replace(/&amp;/g, "&");
   try {
-    const r = await fetch(`https://i.instagram.com/api/v1/users/web_profile_info/?username=${u}`, { headers: { "User-Agent": UA, "X-IG-App-ID": "936619743392459" }, signal: tmo() });
-    const user = r.ok ? (await r.json())?.data?.user : null;
+    const user = JSON.parse(await get("a", `https://i.instagram.com/api/v1/users/web_profile_info/?username=${u}`, { "User-Agent": UA, "X-IG-App-ID": "936619743392459" }))?.data?.user;
     const pic = user?.profile_pic_url_hd || user?.profile_pic_url;
     if (pic) return String(pic);
-  } catch { /* try the profile page */ }
-  const r = await fetch(`https://www.instagram.com/${u}/`, { headers: { "User-Agent": "facebookexternalhit/1.1" }, signal: tmo() });
-  if (r.status === 404) throw "not_found";
-  const m = (await r.text()).match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i);
-  if (!m) throw "blocked";
-  return m[1].replace(/&amp;/g, "&");
+  } catch { /* next strategy */ }
+  const embed = await get("e", `https://www.instagram.com/${u}/embed/`, { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" });
+  const e = embed.match(/profile_pic_url(?:_hd)?\\*"\s*:\s*\\*"(https:[^"]+?)\\*"/) || embed.match(/class="Avatar[^"]*"[^>]*>\s*<img[^>]+src="([^"]+)"/);
+  if (e) return clean(e[1]);
+  const page = await get("p", `https://www.instagram.com/${u}/`, { "User-Agent": "facebookexternalhit/1.1" });
+  const m = page.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i);
+  if (m) return clean(m[1]);
+  if (seen.includes("p404")) throw "not_found";
+  throw "blocked:" + seen.join(",");
 }
 
 Deno.serve(async (req: Request) => {
@@ -73,7 +87,7 @@ Deno.serve(async (req: Request) => {
     return json({ ok: true, name: u, mime, data: btoa(bin) });
   } catch (e) {
     const error = typeof e === "string" ? e : "upstream";
-    await log(false, "avatar:" + error);
-    return json({ ok: false, error }, error === "not_found" ? 404 : 502);
+    await log(false, ("avatar:" + error).slice(0, 40));
+    return json({ ok: false, error: error.split(":")[0] }, error === "not_found" ? 404 : 502);
   }
 });
