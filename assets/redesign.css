@@ -301,3 +301,9 @@ main.home .hero .finder{margin:0;padding:0;width:100%}
 .nota td{padding:5px 0;border-bottom:1px solid #ccc}.nota td+td{text-align:right;white-space:nowrap;padding-left:8px}
 .nota .sub-t td,.nota .tot td{font-weight:700}.nota .tot td{font-size:1.1rem}
 @media print{body:has(#nota) *{visibility:hidden!important}body:has(#nota) #nota,body:has(#nota) #nota *{visibility:visible!important}body:has(#nota) .top,body:has(#nota) .sf,body:has(#nota) .about,body:has(#nota) .crumbs,body:has(#nota) #form,body:has(#nota) .acts,body:has(#nota) h1,body:has(#nota) .sub{display:none!important}body:has(#nota) #nota{position:absolute;top:0;left:0;right:0;margin:0;border:0}}
+
+/* Tahap 1: kolom "Baru ditambahkan" sejajar, dan hasil pencarian langsung naik di bawah kotak cari. */
+main.home .baru{padding:0}
+main.home .finder{margin:4px 0 0}
+body.searching main.home :is(.ig-go,.top-tools,.baru,.also){display:none}
+.r2 select{width:100%;min-width:0}

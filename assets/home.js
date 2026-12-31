@@ -10,6 +10,7 @@ function render(){var n=0,t=S.q.trim().toLowerCase();
 cards.forEach(function(c){var ok=(S.cat==="all"||c.dataset.cats.split(" ").indexOf(S.cat)>-1)&&(!t||c.dataset.text.indexOf(t)>-1)&&(!S.fav||favs.indexOf(c.dataset.slug)>-1);c.hidden=!ok;if(ok){n++;if(t||S.fav||S.cat!=="all")c.closest("details.sm-grp")&&(c.closest("details.sm-grp").open=true)}});
 [].slice.call(document.querySelectorAll(".sm-grp")).forEach(function(g){g.hidden=!g.querySelector(".tcard:not([hidden])")});
 cnt.textContent=n+" "+(n===1?F.dataset.lblOne:F.dataset.lblMany);
+document.body.classList.toggle("searching",!!t);
 emp.hidden=n>0;emsg.textContent=S.fav&&!favs.length?F.dataset.nofav:d0}
 cards.forEach(paint);
 document.querySelector(".grid").addEventListener("click",function(e){var b=e.target.closest(".fav");if(!b)return;var c=b.closest(".tcard"),s=c.dataset.slug,i=favs.indexOf(s);

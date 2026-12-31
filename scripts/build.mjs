@@ -283,11 +283,12 @@ function homeBody(lang) {
   const chips = `<button class="chip" type="button" data-cat="all" aria-pressed="true">${t.all}</button>` + used.map((k) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="false">${t.cats[k]}</button>`).join("");
   return `<section class="hero"><div class="pals" aria-hidden="true"><span class="pal p1"><i></i><i></i></span><span class="pal p2"><i></i><i></i></span><span class="pal p3"><i></i><i></i></span><span class="pal p4"><i></i><i></i></span></div><span class="hb-badge">${t.badge}</span><h1>${t.h1}</h1><p>${t.sub}</p>
 <p class="tw-line"><span class="tw-pre">${t.twPre}</span> <button class="tw-word" id="twWord" type="button" data-items="${esc(JSON.stringify(t.tw))}"><span class="tw-txt">${esc(t.tw[0][0])}</span><span class="tw-cur" aria-hidden="true"></span></button></p>
-<form class="ig-go" action="/instagram-downloader/" method="get"><label for="igUrl">${lang === "id" ? "Unduh dari Instagram" : "Download from Instagram"}</label><input id="igUrl" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="${lang === "id" ? "Tempel link reel atau foto" : "Paste a reel or photo link"}"><button type="submit">${lang === "id" ? "Unduh" : "Download"}</button></form>
-${feat(star, t)}<nav class="top-tools" aria-label="${S.pop}"><h2>${S.pop}</h2>${pop.map((x) => `<a href="${x.slug}">${icon(x)}<b>${esc(x.name)}</b></a>`).join("")}</nav><p class="also" id="also"></p>
 <form class="finder" id="finder" role="search" data-lbl-one="${t.one}" data-lbl-many="${t.many}" data-lbl-fav="${t.fav}" data-nofav="${esc(t.noFav)}">
 <svg class="mag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-<label class="sr" for="q">${t.search}</label><input id="q" type="search" name="q" placeholder="${t.ph}" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">Ctrl K</kbd><button class="go" type="submit">${t.go}</button></form></section>
+<label class="sr" for="q">${t.search}</label><input id="q" type="search" name="q" placeholder="${t.ph}" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">Ctrl K</kbd><button class="go" type="submit">${t.go}</button></form>
+<form class="ig-go" action="/instagram-downloader/" method="get"><label for="igUrl">${lang === "id" ? "Unduh dari Instagram" : "Download from Instagram"}</label><input id="igUrl" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="${lang === "id" ? "Tempel link reel atau foto" : "Paste a reel or photo link"}"><button type="submit">${lang === "id" ? "Unduh" : "Download"}</button></form>
+${feat(star, t)}<nav class="top-tools" aria-label="${S.pop}"><h2>${S.pop}</h2>${pop.map((x) => `<a href="${x.slug}">${icon(x)}<b>${esc(x.name)}</b></a>`).join("")}</nav><p class="also" id="also"></p>
+</section>
 ${baru(lang)}
 <section id="tools" class="catalog" aria-label="${t.tools}">
 <h2 class="sec-h">${t.meet}</h2>
